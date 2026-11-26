@@ -96,8 +96,16 @@
         <p class="section-intro">Most of these run in your browser. Try them.</p>
 
         <div class="project-grid">
-          <!-- Synth Conductor gets the large card. -->
+          <!-- Synth Conductor gets the large card: heading first, then the video at full card width, then the details. -->
           <article class="card project project-wide project-featured">
+            <div class="project-header">
+              <p class="meta">Personal project · Oct 2026 – present</p>
+              <h3>Synth Conductor</h3>
+              <p>
+                A free browser instrument you play with your webcam. Your left hand picks chords and your right
+                hand shapes the sound. No account, no install, no tracking.
+              </p>
+            </div>
             <div class="wide-media">
               <!-- Has audio, but starts muted: browsers block autoplay with sound. -->
               <video class="project-video" id="synth-video" src="assets/video/synth-conductor.mp4" muted loop playsinline controls
@@ -108,36 +116,35 @@
                 Turn on sound
               </button>
             </div>
-            <div class="project-body">
-              <p class="meta">Personal project · Oct 2026 – present</p>
-              <h3>Synth Conductor</h3>
-              <p>
-                A free browser instrument you play with your webcam. Your left hand picks chords and your right
-                hand shapes the sound. No account, no install, no tracking.
-              </p>
-              <p>
-                Hand tracking (MediaPipe, in a Web Worker) runs entirely in the browser, so the camera image never
-                leaves your computer, and the sound is synthesised live with the Web Audio API. Thumb and wrist twists
-                build 9ths, 6ths and altered chords, with voice leading between them. It also plays other synths over
-                MIDI, records chord loops, exports .mid files and has a 10-step tutorial.
-              </p>
-              <!-- Based on Jonathan's own wording (Nov 3 2026). Repo: 72 commits in 7 days, 64 co-authored with Claude.
-                   The audio is plain Web Audio; it does NOT use Tone.js. -->
-              <p>
-                I built it with Claude Code. I designed the gestures, the chord system and how it should feel to play,
-                then directed and reviewed the code, testing it by playing on camera and reworking it over 70+ commits.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>JavaScript</li><li>MediaPipe</li><li>Web Audio</li><li>Web MIDI</li><li>Claude Code</li><li>GitHub Actions</li>
-              </ul>
-              <p class="credit">
-                Made with permission from Eric Wei, creator of
-                <a href="https://indecisiveeric.com/gesture-synth">Gesture Synth</a>.
-              </p>
-              <p class="note">Needs a webcam. Works in Chrome, Edge and Brave.</p>
-              <div class="button-row">
-                <a class="btn btn-primary" href="https://jonotopo.github.io/synth-conductor/">Try it live</a>
-                <a class="btn" href="https://github.com/JoNoToPo/synth-conductor">Code</a>
+            <!-- Below the video: the description on the left, a side column for tags, credit and links on the right. -->
+            <div class="project-body featured-body">
+              <div class="featured-text">
+                <p>
+                  Hand tracking (MediaPipe, in a Web Worker) runs entirely in the browser, so the camera image never
+                  leaves your computer, and the sound is synthesised live with the Web Audio API. Thumb and wrist twists
+                  build 9ths, 6ths and altered chords, with voice leading between them. It also plays other synths over
+                  MIDI, records chord loops, exports .mid files and has a 10-step tutorial.
+                </p>
+                <!-- Based on Jonathan's own wording (Nov 3 2026). Repo: 72 commits in 7 days, 64 co-authored with Claude.
+                     The audio is plain Web Audio; it does NOT use Tone.js. -->
+                <p>
+                  I built it with Claude Code. I designed the gestures, the chord system and how it should feel to play,
+                  then directed and reviewed the code, testing it by playing on camera and reworking it over 70+ commits.
+                </p>
+              </div>
+              <div class="featured-aside">
+                <ul class="tags" aria-label="Technologies">
+                  <li>JavaScript</li><li>MediaPipe</li><li>Web Audio</li><li>Web MIDI</li><li>Claude Code</li><li>GitHub Actions</li>
+                </ul>
+                <p class="credit">
+                  Made with permission from Eric Wei, creator of
+                  <a href="https://indecisiveeric.com/gesture-synth">Gesture Synth</a>.
+                </p>
+                <p class="note">Needs a webcam. Works in Chrome, Edge and Brave.</p>
+                <div class="button-row">
+                  <a class="btn btn-primary" href="https://jonotopo.github.io/synth-conductor/">Try it live</a>
+                  <a class="btn" href="https://github.com/JoNoToPo/synth-conductor">Code</a>
+                </div>
               </div>
             </div>
           </article>

@@ -466,8 +466,70 @@ code {
   grid-template-columns: 1.1fr 1fr;
 }
 
+/* The featured card (Synth Conductor) stacks instead: heading block, then the video at full card width,
+   then the details. Scoped to .project-featured so other wide cards (Gamify Life) keep two columns. */
+.project-featured {
+  display: flex;
+  flex-direction: column;
+}
+
 .project-featured h3 {
   font-size: 1.75rem;
+}
+
+/* Same padding as .project-body so the heading lines up with the text below the video. */
+.project-header {
+  padding: 1.4rem;
+}
+
+.project-header > :last-child {
+  margin-bottom: 0;
+}
+
+.project-featured .wide-media {
+  padding: 0 0 1rem;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Below the video, two columns: the description at a readable line length on the left, and a side
+   column for tags, credit, note and links on the right, so the full card width is used. The header's
+   lead paragraph matches the left column's width so the text shares one edge. */
+.featured-body {
+  display: grid;
+  grid-template-columns: minmax(0, 62ch) minmax(14rem, 1fr);
+  column-gap: 2.5rem;
+  align-items: start;
+}
+
+.project-header > p {
+  max-width: 62ch;
+}
+
+.featured-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* The side column is set off from the description by a thin rule on its left. */
+.featured-aside {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.featured-aside .button-row {
+  margin-top: 1rem;
+}
+
+/* Too narrow for two columns: stack the side column under the description. */
+@media (max-width: 860px) {
+  .featured-body {
+    grid-template-columns: 1fr;
+  }
+  .featured-aside {
+    margin-top: 1.25rem;
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 /* Stand-in for screenshots/videos until Jonathan records them. */
