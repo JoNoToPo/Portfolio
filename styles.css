@@ -520,6 +520,55 @@ code {
   margin-top: 1rem;
 }
 
+/* A text-only card that spans the row (Abalone AI). It reuses the featured card's two-column body. */
+.project-split {
+  grid-column: 1 / -1;
+}
+
+.featured-aside h4 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+/* Small comparison table (Python vs C++). Numbers sit right-aligned so they line up. */
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.results-table td {
+  white-space: nowrap;
+}
+
+.results-table th[scope="row"] {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 0;
+}
+
+.results-table thead th {
+  color: var(--muted);
+}
+
+/* Read by screen readers but not shown (the table caption). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Too narrow for two columns: stack the side column under the description. */
 @media (max-width: 860px) {
   .featured-body {

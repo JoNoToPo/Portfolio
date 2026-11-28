@@ -232,6 +232,58 @@
             </div>
           </article>
 
+          <!-- Abalone AI (checked against both repos Nov 27 2026). The term-project repo is private, so the only link
+               is the public post-mortem. The C++ rewrite was written entirely by Claude Code: keep that credit.
+               The class tournament result is deliberately left out. -->
+          <article class="card project project-split">
+            <div class="project-body">
+              <p class="meta">BCIT COMP 3981 · Team of 3 · Mar – Apr 2026</p>
+              <h3>Abalone AI</h3>
+              <div class="featured-body">
+                <div class="featured-text">
+                  <p>
+                    An AI that plays the marble-pushing board game Abalone against other teams' AIs, with a time limit on
+                    every move. It searches ahead with alpha-beta minimax and iterative deepening, remembers positions
+                    it has already scored in a transposition table, and judges boards with heuristics tuned for each
+                    starting layout. Their weights were learned by temporal-difference learning from self-play.
+                  </p>
+                  <p>
+                    My part: most of the board and move generation, the self-play trainer that tuned the weights, my
+                    own evaluation function (marble cohesion, push threats and game phases), aspiration windows in the
+                    search, and a fix for a transposition-table bug that froze games we were winning. Prabh wrote most
+                    of the search and the transposition table, and Anthony most of the main trainer.
+                  </p>
+                  <ul class="tags" aria-label="Technologies">
+                    <li>Python</li><li>Alpha-beta search</li><li>TD learning</li><li>C++</li><li>Bitboards</li><li>Claude Code</li>
+                  </ul>
+                </div>
+                <div class="featured-aside">
+                  <h4>Post-mortem: how much did Python cost us?</h4>
+                  <p>
+                    Afterwards, I had Claude Code rewrite the engine in C++ with bitboards instead of our dictionary
+                    board, keeping my heuristic and our trained weights. It plays the same moves as the Python version
+                    on about 34,000 test positions.
+                  </p>
+                  <table class="results-table">
+                    <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
+                    <thead>
+                      <tr><th scope="col"></th><th scope="col">Python</th><th scope="col">C++</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Positions per second</th><td>~6,000</td><td>~3.7 million</td></tr>
+                      <tr><th scope="row">Search depth in 5 s</th><td>4</td><td>9</td></tr>
+                      <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="credit">The C++ code was written by Claude Code. Next I'm thinking about a neural-network (NNUE) evaluation.</p>
+                  <div class="button-row">
+                    <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <!-- From Jonathan's COMP 4983 write-up (Nov 19 2026). The models are Allen's and Marvin's; Jonathan's part is
                evaluation and strategy. Repo is private, so no code link. Final due Nov 24 2026: update the result. -->
           <article class="card project project-upcoming">
