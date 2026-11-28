@@ -93,7 +93,11 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <h2 id="projects-title">Projects</h2>
-        <p class="section-intro">Most of these run in your browser. Try them.</p>
+        <!-- The one place the site states how Jonathan uses Claude Code; see the Claude Code rule in DECISIONS.md. -->
+        <p class="section-intro">
+          Most of these run in your browser. Try them. These days my main tool is Claude Code: I design the features,
+          direct and review the code, and test it by using what I build.
+        </p>
 
         <div class="project-grid">
           <!-- Synth Conductor gets the large card: heading first, then the video at full card width, then the details. -->
@@ -161,12 +165,15 @@
                 A story-based puzzle game about rewriting history with a time machine. It's drawn in procedurally
                 generated ASCII, and the "rewrite" action adds or removes walls and deliberately glitches the screen.
               </p>
+              <!-- The 2026 browser port and persistent timeline were written by Claude Code (Claude co-authored
+                   commits); the 2025 game and its 148 tests are Jonathan's. -->
               <p>
-                Your choices carry over between playthroughs, so the targets change depending on what you did
-                last time. The Python runs in the browser through Pyodide. 178 unit tests.
+                I wrote the game and its 148 unit tests in 2025. In 2026 I had Claude Code port it to the browser
+                with Pyodide and make your choices carry over between playthroughs, so the targets change
+                depending on what you did last time.
               </p>
               <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>Pyodide</li><li>Unit testing</li>
+                <li>Python</li><li>Unit testing</li><li>Pyodide</li><li>Claude Code</li>
               </ul>
               <div class="button-row">
                 <a class="btn btn-primary" href="https://jonotopo.github.io/COMP-1510-Term-Project-Rewrite/">Play in browser</a>
@@ -186,11 +193,15 @@
                 A puzzle game you solve by moving and resizing the game window itself. One box follows the
                 window's width, another follows its left edge. 16 levels, and progress saves automatically.
               </p>
+              <!-- The 2026 screen scaling and release packaging were written by Claude Code (Claude co-authored
+                   commits); the 2025 game and its code-quality setup are Jonathan's. -->
               <p>
-                Built with SOLID design in mind, and checked with Checkstyle, SpotBugs, PMD and JaCoCo in Gradle.
+                I built it with SOLID design in mind, and checked it with Checkstyle, SpotBugs, PMD and JaCoCo in
+                Gradle. In 2026 I had Claude Code make it scale to any screen, placing things by percentages of the
+                window instead of pixels, and package it as a download.
               </p>
               <ul class="tags" aria-label="Technologies">
-                <li>Java 24</li><li>JavaFX</li><li>Gradle</li>
+                <li>Java 24</li><li>JavaFX</li><li>Gradle</li><li>Claude Code</li>
               </ul>
               <!-- The exe isn't code-signed, so Windows SmartScreen warns on first launch. -->
               <p class="note">
@@ -262,7 +273,7 @@
                   <p>
                     Afterwards, I had Claude Code rewrite the engine in C++ with bitboards instead of our dictionary
                     board, keeping my heuristic and our trained weights. It plays the same moves as the Python version
-                    on about 34,000 test positions.
+                    on about 34,000 test positions. It's compiled to WebAssembly, so you can play against it in your browser.
                   </p>
                   <table class="results-table">
                     <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
@@ -275,8 +286,10 @@
                       <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
                     </tbody>
                   </table>
-                  <p class="credit">The C++ code was written by Claude Code. Next I'm thinking about a neural-network (NNUE) evaluation.</p>
+                  <p class="note">Next I'm thinking about a neural-network (NNUE) evaluation.</p>
                   <div class="button-row">
+                    <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
+                    <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
                     <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
                   </div>
                 </div>
@@ -336,8 +349,19 @@
                 for food past its best-before date, editing pantry items, and a Profile tab for household members.
               </p>
               <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>FastAPI</li><li>React</li><li>LangGraph</li><li>Donut</li><li>YOLO</li><li>Roboflow</li><li>Supabase</li><li>Web Push</li>
+                <li>Python</li><li>FastAPI</li><li>React</li><li>LangGraph</li><li>Donut</li><li>YOLO</li><li>Roboflow</li><li>Supabase</li><li>Web Push</li><li>Claude Code</li>
               </ul>
+              <!-- Live on Railway (link from Jonathan, Nov 27 2026). Links to the landing page, not /app, which needs a login. -->
+              <!-- Jonathan (Nov 27 2026): the live version doesn't run the receipt reader or grocery detector models yet
+                   (no good free hosting found); everything else works, including notifications. Update when they deploy. -->
+              <p class="note">
+                Working prototype. Create an account to try it. The live version doesn't run the receipt reader or the
+                grocery detector yet while we look for free hosting for the models; everything else works, including
+                notifications.
+              </p>
+              <div class="button-row">
+                <a class="btn btn-primary" href="https://web-production-af0b8164.up.railway.app/">Try it live</a>
+              </div>
             </div>
           </article>
         </div>
@@ -434,6 +458,8 @@
                  Gemini sheet suggestions are a teammate's; the photo write-up on Log hazard is Jonathan's. -->
             <ul class="bullets">
               <li>Client liaison between the team and WorkSafeBC.</li>
+              <!-- Built with Claude Code (Jonathan, Nov 27 2026). Per the Claude Code rule in DECISIONS.md, features he
+                   designed and directed get no per-bullet credit; the tag and the Projects intro cover it. -->
               <li>Built the job sites flow and protocol-sheet selection, including jobs with several sheets and adding all of Gemini's suggested sheets at once (React).</li>
               <li>Built Log hazard: Gemini writes up a new hazard from the officer's photo for them to edit, and the app offers matching hazards already on the job.</li>
               <!-- Confirmed by Jonathan Nov 3 2026: every member generates their Trello tasks with Claude; working
@@ -442,7 +468,7 @@
               <li>Team features include Gemini suggesting protocol sheets from a description or site photo, a findings PDF export and an installable app.</li>
             </ul>
             <ul class="tags" aria-label="Technologies">
-              <li>React</li><li>Vite</li><li>Express</li><li>MongoDB</li><li>Gemini API</li>
+              <li>React</li><li>Vite</li><li>Express</li><li>MongoDB</li><li>Gemini API</li><li>Claude Code</li>
             </ul>
             <p class="note">Prototype only, not a WorkSafeBC system. Register an account to try it.</p>
             <div class="button-row">
