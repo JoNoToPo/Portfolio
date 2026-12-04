@@ -315,22 +315,21 @@
           </article>
 
           <!-- From Jonathan's COMP 4983 write-up (Nov 19 2026). The models are Allen's and Marvin's; Jonathan's part is
-               evaluation and strategy. Repo is private, so no code link. Final due Nov 24 2026: update the result. -->
-          <article id="insurance-claims" class="card project project-upcoming">
+               evaluation and strategy. Repo is private, so no code link. Results are cross-validated, so keep saying so. -->
+          <article id="insurance-claims" class="card project project-split">
             <div class="project-body">
-              <p class="meta"><span class="status-badge">In progress</span> BCIT COMP 4983 · Team of 3 · Fall 2026</p>
-              <h4>Insurance claim prediction (ML competition)</h4>
+              <p class="meta">BCIT COMP 4983 · Team of 3 · Fall 2026</p>
+              <h4>Insurance claim prediction</h4>
               <p>
-                Predicting car-insurance claim amounts for 30,000 unseen customers, where 95% claim nothing and the
-                leaderboard's scoring was hidden. We placed #2 of 5 at Checkpoint 1, one point behind first, and #3 of
-                5 at Checkpoint 2.
+                Predicting yearly car-insurance claim amounts from 18 unlabelled features and 70,000 training rows, where
+                95% of customers claim nothing. Our best model's mean absolute error was 98.79 in cross-validation.
               </p>
               <p>
-                My part: evaluation and strategy. I designed probe submissions that revealed the hidden metric, caught
-                a data leak in our training scores, compared models with paired cross-validation, and built each
-                checkpoint's submission package. After Checkpoint 2 I engineered features from the data's duplicate
-                rows and year-to-year records that cut our best model's cross-validated error from 99.50 to 98.79.
-                Teammates built the preprocessing and the SVM, XGBoost and LightGBM models.
+                My part: evaluation and strategy. I caught a data leak that made our training scores look better than
+                they were, and compared models with repeated cross-validation, which showed most of our "improvements"
+                were noise. I also engineered features from the data's duplicate rows and year-to-year records that cut
+                our best model's error from 99.50 to 98.79. Teammates built the preprocessing and the SVM, XGBoost and
+                LightGBM models.
               </p>
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>pandas</li><li>Claude Code</li>
