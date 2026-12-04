@@ -85,10 +85,32 @@
           record, which cut our error from 99.50 to 98.79 along the way. Teammates built the preprocessing, the first
           lookup of copied rows, and the SVM, XGBoost and LightGBM models.
         </p>
+        <h2>Was the metric right?</h2>
         <p>
-          We also questioned the metric. Mean absolute error rewards guessing $0 for almost everyone, which is no way
-          to price insurance: read as premiums, our predictions would cover about 35% of claims. Predicting each
-          customer's expected cost would cover 87%, but its error is worse (126).
+          We ended our presentation by questioning how the models were scored. Mean absolute error rewards guessing
+          $0 for almost everyone, and that's what our best model does: 94% of the test customers would pay nothing,
+          including nearly half of those who go on to claim.
+        </p>
+        <p>
+          An insurer needs each customer's expected cost: the chance of a claim times its likely size. Our model
+          already calculates both, so we priced customers that way too. It would cover far more of the claims, yet
+          it scores worse than guessing $0 for everyone.
+        </p>
+        <!-- Cross-validated, from the last part of the team's slides. -->
+        <table class="results-table">
+          <caption class="visually-hidden">Three ways to predict claims: their error, and the share of claims they would cover if used as prices</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Error (lower is better)</th><th scope="col">Claims covered</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">$0 for everyone</th><td>103</td><td>0%</td></tr>
+            <tr><th scope="row">Our final model</th><td>98.5</td><td>34.5%</td></tr>
+            <tr><th scope="row">Expected cost</th><td>126</td><td>87%</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The copied rows flattered us too. Most test customers had an identical copy in the training data, so the
+          score partly rewarded remembering customers rather than predicting what new ones would do.
         </p>
       </div>
       <aside aria-label="Details">
