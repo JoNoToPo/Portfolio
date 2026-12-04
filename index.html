@@ -268,31 +268,44 @@
                     <li>Python</li><li>Alpha-beta search</li><li>TD learning</li><li>C++</li><li>Bitboards</li><li>Claude Code</li>
                   </ul>
                 </div>
-                <div class="featured-aside">
+                <!-- A real position from the browser game (AI vs AI, move 70), redrawn as an SVG so it stays sharp. -->
+                <figure class="board-figure">
+                  <img src="assets/img/abalone-board.svg" width="544" height="472" loading="lazy"
+                       alt="Hexagonal Abalone board mid-game, with black marbles packed at the lower left pressing against white marbles in the centre">
+                  <figcaption class="note">Mid-game in the browser version, AI against AI.</figcaption>
+                </figure>
+              </div>
+              <!-- Second row: what the C++ rewrite changed, with the numbers beside it. -->
+              <div class="featured-body postmortem">
+                <div class="featured-text">
                   <h4>Post-mortem: how much did Python cost us?</h4>
                   <p>
                     Afterwards, I had Claude Code rewrite the engine in C++ with bitboards instead of our dictionary
                     board, keeping my heuristic and our trained weights. It plays the same moves as the Python version
                     on about 34,000 test positions. It's compiled to WebAssembly, so you can play against it in your browser.
                   </p>
-                  <table class="results-table">
-                    <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
-                    <thead>
-                      <tr><th scope="col"></th><th scope="col">Python</th><th scope="col">C++</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><th scope="row">Positions per second</th><td>~6,000</td><td>~3.7 million</td></tr>
-                      <tr><th scope="row">Search depth in 5 s</th><td>4</td><td>9</td></tr>
-                      <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="note">Next I'm thinking about a neural-network (NNUE) evaluation.</p>
+                  <!-- From nnue/README.md in the post-mortem repo, round 1: 125 + 125 + 126 wins over three layouts of 140. -->
+                  <p class="note">
+                    The browser version now plays with a small neural network (NNUE) trained on the engine's own games.
+                    The first one beat my heuristic in 376 of 420 games, and two more rounds of training made it stronger.
+                  </p>
                   <div class="button-row">
                     <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
                     <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
                     <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
                   </div>
                 </div>
+                <table class="results-table">
+                  <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
+                  <thead>
+                    <tr><th scope="col"></th><th scope="col">Python</th><th scope="col">C++</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Positions per second</th><td>~6,000</td><td>~3.7 million</td></tr>
+                    <tr><th scope="row">Search depth in 5 s</th><td>4</td><td>9</td></tr>
+                    <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </article>

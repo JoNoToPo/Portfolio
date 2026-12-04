@@ -520,14 +520,44 @@ code {
   margin-top: 1rem;
 }
 
-/* A text-only card that spans the row (Abalone AI). It reuses the featured card's two-column body. */
+/* A card that spans the row (Abalone AI). Each of its two rows reuses the featured card's two-column body. */
 .project-split {
   grid-column: 1 / -1;
 }
 
-.featured-aside h4 {
+/* Space between the columns once they stack on narrow screens. */
+.project-split .featured-body {
+  row-gap: 1.5rem;
+}
+
+/* Its second row (the post-mortem) is separated by a rule. */
+.postmortem {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.postmortem h4 {
   font-size: 1rem;
   margin: 0 0 0.5rem;
+}
+
+/* Board picture beside the Abalone description; under it on narrow screens. */
+.board-figure {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.board-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.board-figure figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
 }
 
 /* Small comparison table (Python vs C++). Numbers sit right-aligned so they line up. */
