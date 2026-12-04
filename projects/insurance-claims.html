@@ -53,7 +53,7 @@
   </header>
 
   <main id="main" class="container detail">
-    <!-- From Jonathan's COMP 4983 write-up (Nov 19 2026). The models are Allen's and Marvin's; Jonathan's part is
+    <!-- From the team's final slides (Dec 1 2026) and Jonathan's write-up. The models are Allen's and Marvin's; Jonathan's part is
          evaluation and strategy. Repo is private, so no code link. Results are cross-validated, so keep saying so. -->
     <p class="meta">BCIT COMP 4983 · Team of 3 · Fall 2026</p>
     <h1>Insurance claim prediction</h1>
@@ -74,11 +74,21 @@
     <div class="detail-body">
       <div>
         <p>
-          My part: evaluation and strategy. I caught a data leak that made our training scores look better than
-          they were, and compared models with repeated cross-validation, which showed most of our "improvements"
-          were noise. I also engineered features from the data's duplicate rows and year-to-year records that cut
-          our error from 99.50 to 98.79 along the way. Teammates built the preprocessing and the SVM, XGBoost and
-          LightGBM models.
+          The model works in two steps: one part estimates who will claim, and another estimates how much. The
+          strongest clue was in how the data was made. More than half of the training rows have an identical copy,
+          and when one copy has a claim, the others often do too.
+        </p>
+        <p>
+          My part: evaluation, strategy and features. I caught a data leak that made our training scores look better
+          than they were, and compared models with repeated cross-validation, which showed most of our "improvements"
+          were noise. I also worked out features from the copied rows and from linking each driver to their next
+          record, which cut our error from 99.50 to 98.79 along the way. Teammates built the preprocessing, the first
+          lookup of copied rows, and the SVM, XGBoost and LightGBM models.
+        </p>
+        <p>
+          We also questioned the metric. Mean absolute error rewards guessing $0 for almost everyone, which is no way
+          to price insurance: read as premiums, our predictions would cover about 35% of claims. Predicting each
+          customer's expected cost would cover 87%, but its error is worse (126).
         </p>
       </div>
       <aside aria-label="Details">
