@@ -57,15 +57,50 @@ const observer = new IntersectionObserver(
 sections.forEach((section) => section && observer.observe(section));
 
 // ----- Demo videos -----
-// Muted clips loop on their own, but only for visitors who haven't asked their
-// system for reduced motion. Everyone gets the video controls to play/pause.
+// Muted clips play while they're near the middle of the screen and pause once
+// they leave it. Visitors whose system asks for reduced motion see still
+// pictures instead (project pages still have the video controls).
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clips = document.querySelectorAll("video[data-autoplay]");
+const previewToggle = document.querySelector(".preview-toggle"); // home page only
+let previewsPaused = false;
 
 if (!reduceMotion) {
-  document.querySelectorAll("video[data-autoplay]").forEach((video) => {
-    // play() returns a promise that rejects if the browser blocks autoplay; that's fine.
-    video.play().catch(() => {});
-  });
+  const inView = new Set();
+  const stoppedByVisitor = new Set();
+
+  // play() returns a promise that rejects if the browser blocks autoplay; that's fine.
+  const play = (video) => video.play().catch(() => {});
+
+  const clipObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target: video, isIntersecting }) => {
+        if (isIntersecting) {
+          inView.add(video);
+          if (!previewsPaused && !stoppedByVisitor.has(video)) play(video);
+        } else if (inView.delete(video)) {
+          // On project pages, a video that's already paused as it leaves was paused by the
+          // visitor using its controls, so don't restart it later.
+          if (video.controls && video.paused) stoppedByVisitor.add(video);
+          else stoppedByVisitor.delete(video);
+          video.pause();
+        }
+      });
+    },
+    // Ignore the top and bottom fifth of the screen.
+    { rootMargin: "-20% 0px -20% 0px" }
+  );
+  clips.forEach((video) => clipObserver.observe(video));
+
+  // The previews have no controls of their own, so one button stops them all.
+  if (previewToggle) {
+    previewToggle.hidden = false;
+    previewToggle.addEventListener("click", () => {
+      previewsPaused = !previewsPaused;
+      previewToggle.textContent = previewsPaused ? "Play previews" : "Pause previews";
+      inView.forEach((video) => (previewsPaused ? video.pause() : play(video)));
+    });
+  }
 }
 
 // ----- Sound buttons -----

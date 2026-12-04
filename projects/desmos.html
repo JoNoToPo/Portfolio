@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math in Desmos | Jonathan Engelhard</title>
+  <meta name="description" content="Games and a trig tool built entirely from equations in the Desmos graphing calculator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Link previews need absolute URLs; update them if the site's address changes. -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Math in Desmos | Jonathan Engelhard">
+  <meta property="og:description" content="Games and a trig tool built entirely from equations in the Desmos graphing calculator.">
+  <meta property="og:url" content="https://jonotopo.github.io/Portfolio/projects/desmos.html">
+  <meta property="og:image" content="https://jonotopo.github.io/Portfolio/assets/img/tiles/desmos.jpg">
+  <link rel="icon" href="../assets/img/jfe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Apply a saved theme before first paint so the page doesn't flash the wrong colours. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) { /* storage blocked: fall back to the system setting */ }
+  </script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name nav-home" href="../" aria-label="Jonathan Engelhard, home">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-width="5">
+            <path class="logo-arc-blue" d="M24 14 A42 42 0 0 1 90 58"/>
+            <path class="logo-arc-green" d="M10 64 A42 42 0 0 0 62 92"/>
+          </g>
+          <g transform="translate(5.7 9) scale(.82)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 24 C40 18 70 13 96 12" stroke-width="8"/>
+            <path d="M50 19 C56 40 61 62 54 76 C47 89 29 86 25 66" stroke-width="10"/>
+            <path d="M63 47 L83 46" stroke-width="7"/>
+            <path d="M67 80 C78 79 89 78 99 75.5" stroke-width="8"/>
+          </g>
+        </svg>
+        <span>Jonathan Engelhard</span>
+      </a>
+      <a class="nav-back" href="../#projects">All projects</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="container detail">
+    <p class="meta">2016 – 2024</p>
+    <h1>Before code: math in Desmos</h1>
+    <p class="lead">
+              I built these in the Desmos graphing calculator, mostly before I started programming. Everything on screen,
+              game logic included, is equations.
+            </p>
+    <div class="desmos-grid">
+      <article class="card desmos-card">
+        <!-- The still doubles as the poster for visitors who don't get autoplay. -->
+        <video src="../assets/video/desmos-avoid-the-squares.mp4" poster="../assets/img/desmos-avoid-the-squares.jpg"
+               muted loop playsinline controls preload="metadata" data-autoplay
+               aria-label="24-second clip of Avoid the Squares: starting the game with the PLAY switch, then dodging coloured squares through levels 10 and 11 until game over"></video>
+        <div class="project-body">
+          <p class="meta">July 2024</p>
+          <h2>Avoid the Squares</h2>
+          <p>
+            A dodging game with levels that get harder, a choice of lives and difficulty, and a level select you
+            unlock by beating level 10. A folder inside explains how it works.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="https://www.desmos.com/calculator/e36726e250">Play in Desmos</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card desmos-card">
+        <!-- The still doubles as the poster for visitors who don't get autoplay. -->
+        <video src="../assets/video/desmos-tank.mp4" poster="../assets/img/desmos-tank.jpg" muted loop playsinline controls
+               preload="metadata" data-autoplay
+               aria-label="24-second clip of the Desmos tank firing: muzzle flashes, shells, a laser and smoke over moving grass"></video>
+        <div class="project-body">
+          <p class="meta">Grade 11 · 2016</p>
+          <h2>Tank</h2>
+          <p>A tank scene with shells, a laser, enemy attacks and moving grass, all driven by sliders.</p>
+          <div class="button-row">
+            <a class="btn" href="https://www.desmos.com/calculator/4ee7326473">Open in Desmos</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card desmos-card">
+        <!-- The still doubles as the poster for visitors who don't get autoplay. -->
+        <video src="../assets/video/desmos-trig.mp4" poster="../assets/img/desmos-trig.jpg"
+               muted loop playsinline controls preload="metadata" data-autoplay
+               aria-label="36-second clip of the trig tool: dragging the radians slider moves a point around the unit circle while the degrees, slope and sine or cosine wave update alongside"></video>
+        <div class="project-body">
+          <p class="meta">July 2024</p>
+          <h2>Radians and trig explained</h2>
+          <p>
+            An interactive tool for teachers and students to visualise trigonometry and see what it's for. Move
+            the angle and watch the unit circle unroll into a sine wave, alongside the Pythagorean theorem, the
+            cosine law and a radians-to-degrees converter.
+          </p>
+          <div class="button-row">
+            <a class="btn" href="https://www.desmos.com/calculator/c492f873f2">Try it in Desmos</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="desmos-more">
+      Also: <a href="https://www.desmos.com/calculator/cbf4edf206">Spinning Coin</a>, a coin with spin and width
+      sliders, and <a href="https://www.desmos.com/calculator/45f1ae8147">Pizza Math</a>, which works out the best
+      local pizza deal per square inch and per meal. I later rebuilt Pizza Math as a simple Android app in Kotlin, with
+      Jetpack Compose and Room, in BCIT's mobile development course (COMP 3717).
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="../#projects">All projects</a>
+      <a href="mailto:j.engelhard0@gmail.com">j.engelhard0@gmail.com</a>
+      <a href="../assets/Jonathan_Engelhard_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </footer>
+</body>
+</html>

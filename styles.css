@@ -26,6 +26,8 @@
   --swirl-5: #b5ae86;
   --logo-blue: #5d5f96;
   --logo-green: #4a7446;
+  --show-light: block; /* for media that has a version per theme */
+  --show-dark: none;
 
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Space Grotesk", var(--font-body);
@@ -56,6 +58,8 @@
     --swirl-5: #4a4a46;
     --logo-blue: #7a7dbd;
     --logo-green: #6f9e66;
+    --show-light: none;
+    --show-dark: block;
     color-scheme: dark;
   }
 }
@@ -81,6 +85,8 @@
   --swirl-5: #4a4a46;
   --logo-blue: #7a7dbd;
   --logo-green: #6f9e66;
+  --show-light: none;
+  --show-dark: block;
   color-scheme: dark;
 }
 
@@ -119,8 +125,7 @@ h2 {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 
-h3,
-.project h4 {
+h3 {
   font-size: 1.3rem;
 }
 
@@ -357,8 +362,8 @@ code {
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: min(78vh, 640px);
-  padding: clamp(3rem, 10vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  min-height: min(60vh, 500px);
+  padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem);
 }
 
 .hero .container {
@@ -408,7 +413,7 @@ code {
    Sections and cards
    ========================================================================== */
 .section {
-  padding: clamp(3rem, 8vw, 5rem) 0;
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
 }
 
 .section-alt {
@@ -434,163 +439,253 @@ code {
   margin-bottom: 0.35rem;
 }
 
-/* Two columns: Rewrite and Paradax share a row; wide cards take a row of their own. */
-/* Index at the top of Projects: one column of links per type. */
-.project-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 1.25rem 2rem;
-  padding: 1.25rem 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.project-index ul {
-  margin: 0.35rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Padding keeps each link a comfortable tap target. */
-.project-index a {
-  display: inline-block;
-  padding: 0.2rem 0;
-}
-
-.project-index .index-title {
-  color: var(--text);
-  font-weight: 700;
-}
-
+/* ==========================================================================
+   Project tiles (home page)
+   ========================================================================== */
 .group-title {
-  margin: 3rem 0 1.25rem;
-  font-size: 1.5rem;
+  margin: 2.5rem 0 1rem;
+  font-size: 1.15rem;
+  color: var(--muted);
 }
 
-.project-grid {
+.heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preview-toggle {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.preview-toggle:hover {
+  color: var(--accent);
+}
+
+.tile-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.project {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.tile {
+  position: relative; /* the title link's ::after fills this box */
 }
 
-.project-body {
-  padding: 1.4rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-/* Push the buttons to the bottom so cards in a row line up. */
-.project-body .button-row {
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-/* Wide cards span the full row, with the video beside the text. */
-.project-wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-}
-
-/* The featured card (Synth Conductor) stacks instead: heading block, then the video at full card width,
-   then the details. Scoped to .project-featured so other wide cards (Gamify Life) keep two columns. */
-.project-featured {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-featured h4 {
-  font-size: 1.75rem;
-}
-
-/* Same padding as .project-body so the heading lines up with the text below the video. */
-.project-header {
-  padding: 1.4rem;
-}
-
-.project-header > :last-child {
-  margin-bottom: 0;
-}
-
-.project-featured .wide-media {
-  padding: 0 0 1rem;
-  border-right: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-/* Below the video, two columns: the description at a readable line length on the left, and a side
-   column for tags, credit, note and links on the right, so the full card width is used. The header's
-   lead paragraph matches the left column's width so the text shares one edge. */
-.featured-body {
-  display: grid;
-  grid-template-columns: minmax(0, 62ch) minmax(14rem, 1fr);
-  column-gap: 2.5rem;
-  align-items: start;
-}
-
-.project-header > p {
-  max-width: 62ch;
-}
-
-.featured-text > :last-child {
-  margin-bottom: 0;
-}
-
-/* The side column is set off from the description by a thin rule on its left. */
-.featured-aside {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--border);
-}
-
-.featured-aside .button-row {
-  margin-top: 1rem;
-}
-
-/* A card that spans the row (Abalone AI). Each of its two rows reuses the featured card's two-column body. */
-.project-split {
-  grid-column: 1 / -1;
-}
-
-/* Space between the columns once they stack on narrow screens. */
-.project-split .featured-body {
-  row-gap: 1.5rem;
-}
-
-/* Its second row (the post-mortem) is separated by a rule. */
-.postmortem {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.postmortem h5 {
-  font-size: 1rem;
-  margin: 0 0 0.5rem;
-}
-
-/* Board picture beside the Abalone description; under it on narrow screens. */
-.board-figure {
-  width: 100%;
-  max-width: 22rem;
-  margin: 0 auto;
-}
-
-.board-figure img {
+.tile img,
+.tile video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+  transition: border-color 0.15s;
 }
 
-.board-figure figcaption {
+.tile h4 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+
+.tile h4 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Stretches the title link over the whole tile, so the picture and text are clickable too. */
+.tile h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* The focus ring follows the stretched area instead of just the title. */
+.tile h4 a:focus-visible {
+  outline: none;
+}
+
+.tile h4 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.tile:hover img,
+.tile:hover video {
+  border-color: var(--accent);
+}
+
+.tile:hover h4 a {
+  text-decoration: underline;
+}
+
+.tile p {
+  margin: 0;
+  font-size: 0.975rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Play button. Sits above the stretched link so it can be clicked on its own. */
+.tile-action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+/* Play triangle; the download button turns it to point down. */
+.tile-action::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.8rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.tile-download::before {
+  transform: rotate(90deg);
+}
+
+.tile-action:hover {
+  transform: scale(1.04);
+}
+
+/* Phones: a compact list with the picture on the left. */
+@media (max-width: 720px) {
+  .tile-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .tile {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.9rem;
+    align-items: start;
+  }
+  .tile img,
+  .tile video {
+    aspect-ratio: 1;
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Project pages (projects/*.html)
+   ========================================================================== */
+.detail {
+  max-width: 62rem;
+  padding-top: clamp(2rem, 6vw, 3.5rem);
+  padding-bottom: 4rem;
+}
+
+.detail h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.detail h2 {
+  font-size: 1.4rem;
+  margin-top: 2.5rem;
+}
+
+.lead {
+  max-width: 44rem;
+  font-size: 1.15rem;
+}
+
+.detail > .button-row {
+  margin-bottom: 1rem;
+}
+
+.detail-media {
+  margin-top: 2rem;
+}
+
+.project-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sound-toggle {
+  margin-top: 1rem;
+}
+
+/* The write-up on the left; technologies, credits and small figures on the right. */
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1.5rem 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+figure {
+  margin: 0;
+}
+
+.detail figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.detail figcaption {
   margin-top: 0.5rem;
-  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nav-back {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* On project pages the logo is the way home, so it stays on the smallest phones. */
+.nav .nav-home {
+  display: inline-flex;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  max-width: 62rem; /* matches .detail */
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 }
 
 /* Small comparison table (Python vs C++). Numbers sit right-aligned so they line up. */
@@ -632,73 +727,6 @@ code {
   white-space: nowrap;
 }
 
-/* Too narrow for two columns: stack the side column under the description. */
-@media (max-width: 860px) {
-  .featured-body {
-    grid-template-columns: 1fr;
-  }
-  .featured-aside {
-    margin-top: 1.25rem;
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-/* Stand-in for screenshots/videos until Jonathan records them. */
-.media-placeholder {
-  aspect-ratio: 16 / 10;
-  display: grid;
-  place-items: center;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in srgb, var(--brand) 8%, transparent) 12px 24px),
-    var(--bg-alt);
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-/* Wide card media column: the 16:9 video sits centred (with the sound button under it, if any). */
-.wide-media {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 0;
-  background: var(--bg-alt);
-  border-right: 1px solid var(--border);
-}
-
-.wide-media .project-video {
-  border-bottom: 0;
-}
-
-.project-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-bottom: 1px solid var(--border);
-}
-
-/* Work in progress: full row, dashed border so it reads as "not finished yet". */
-.project-upcoming {
-  grid-column: 1 / -1;
-  border-style: dashed;
-  box-shadow: none;
-}
-
-.status-badge {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  background: var(--tag-bg);
-  color: var(--tag-text);
-  font-size: 0.8rem;
-}
-
 .credit,
 .note {
   font-size: 0.9rem;
@@ -710,24 +738,21 @@ code {
   padding-left: 0.75rem;
 }
 
-@media (max-width: 720px) {
-  .project-grid,
-  .project-wide {
-    grid-template-columns: 1fr;
-  }
-  .wide-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
+/* Videos with a light and a dark version: only the one matching the theme shows. */
+video.only-light {
+  display: var(--show-light);
 }
 
-/* ==========================================================================
-   Desmos
-   ========================================================================== */
+video.only-dark {
+  display: var(--show-dark);
+}
+
+/* Desmos page: three cards. Desmos graphs are white, so the videos keep their own background in dark mode too. */
 .desmos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .desmos-card {
@@ -736,16 +761,29 @@ code {
   overflow: hidden;
 }
 
-/* Desmos graphs are white, so the media keeps its own background in dark mode too. */
-.desmos-card img,
 .desmos-card video {
   display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #fff;
   border-bottom: 1px solid var(--border);
+}
+
+.desmos-card h2 {
+  margin-top: 0;
+}
+
+.desmos-card .project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem;
+}
+
+/* Push the buttons to the bottom so the cards line up. */
+.desmos-card .button-row {
+  margin-top: auto;
 }
 
 .desmos-more {
@@ -784,20 +822,31 @@ code {
    Skills
    ========================================================================== */
 .skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 1.75rem;
   margin: 1.5rem 0 0;
+}
+
+/* One row per category: its name on the left, the list on the right. */
+.skills > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.15rem 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
 }
 
 .skills dt {
   font-family: var(--font-display);
   font-weight: 700;
-  margin-bottom: 0.6rem;
 }
 
 .skills dd {
   margin: 0;
+}
+
+@media (max-width: 640px) {
+  .skills > div {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================
@@ -853,10 +902,14 @@ code {
   html {
     scroll-behavior: auto;
   }
-  .btn {
+  .btn,
+  .tile img,
+  .tile video,
+  .tile-action {
     transition: none;
   }
-  .btn:hover {
+  .btn:hover,
+  .tile-action:hover {
     transform: none;
   }
 }

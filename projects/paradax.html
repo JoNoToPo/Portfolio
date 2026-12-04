@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paradax | Jonathan Engelhard</title>
+  <meta name="description" content="A puzzle game you solve by moving and resizing its window.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Link previews need absolute URLs; update them if the site's address changes. -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Paradax | Jonathan Engelhard">
+  <meta property="og:description" content="A puzzle game you solve by moving and resizing its window.">
+  <meta property="og:url" content="https://jonotopo.github.io/Portfolio/projects/paradax.html">
+  <meta property="og:image" content="https://jonotopo.github.io/Portfolio/assets/img/tiles/paradax.jpg">
+  <link rel="icon" href="../assets/img/jfe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Apply a saved theme before first paint so the page doesn't flash the wrong colours. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) { /* storage blocked: fall back to the system setting */ }
+  </script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name nav-home" href="../" aria-label="Jonathan Engelhard, home">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-width="5">
+            <path class="logo-arc-blue" d="M24 14 A42 42 0 0 1 90 58"/>
+            <path class="logo-arc-green" d="M10 64 A42 42 0 0 0 62 92"/>
+          </g>
+          <g transform="translate(5.7 9) scale(.82)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 24 C40 18 70 13 96 12" stroke-width="8"/>
+            <path d="M50 19 C56 40 61 62 54 76 C47 89 29 86 25 66" stroke-width="10"/>
+            <path d="M63 47 L83 46" stroke-width="7"/>
+            <path d="M67 80 C78 79 89 78 99 75.5" stroke-width="8"/>
+          </g>
+        </svg>
+        <span>Jonathan Engelhard</span>
+      </a>
+      <a class="nav-back" href="../#projects">All projects</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="container detail">
+    <p class="meta">BCIT COMP 2522 · Sep – Dec 2025</p>
+    <h1>Paradax</h1>
+    <p class="lead">
+      A puzzle game you solve by moving and resizing the game window itself. One box follows the
+      window's width, another follows its left edge. 16 levels, and progress saves automatically.
+    </p>
+    <div class="button-row">
+      <!-- /releases/latest always points at the newest GitHub Release, so new builds need no site change. -->
+      <a class="btn btn-primary" href="https://github.com/JoNoToPo/COMP-2522-202530-Term-Project-Paradax/releases/latest">Download from GitHub</a>
+      <a class="btn" href="https://github.com/JoNoToPo/COMP-2522-202530-Term-Project-Paradax">Code</a>
+    </div>
+    <!-- The exe isn't code-signed, so Windows SmartScreen warns on first launch. -->
+    <p class="note">
+      Windows only, about 40 MB. Unzip and run <code>Paradax.exe</code>. Windows may warn about an
+      unknown publisher; choose "More info" → "Run anyway".
+    </p>
+    <div class="detail-media">
+      <video class="project-video" src="../assets/video/paradax.mp4" muted loop playsinline controls
+             preload="metadata" data-autoplay
+             aria-label="26-second clip of Paradax's tutorial levels: the player drags and resizes the game window to find the Next Level button"></video>
+    </div>
+    <div class="detail-body">
+      <div>
+        <!-- The 2026 screen scaling and release packaging were written by Claude Code (Claude co-authored
+             commits); the 2025 game and its code-quality setup are Jonathan's. -->
+        <p>
+          I built it with SOLID design in mind, and checked it with Checkstyle, SpotBugs, PMD and JaCoCo in
+          Gradle. In 2026 I had Claude Code make it scale to any screen, placing things by percentages of the
+          window instead of pixels, and package it as a download.
+        </p>
+      </div>
+      <aside aria-label="Details">
+        <ul class="tags" aria-label="Technologies">
+          <li>Java 24</li><li>JavaFX</li><li>Gradle</li><li>Claude Code</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="../#projects">All projects</a>
+      <a href="mailto:j.engelhard0@gmail.com">j.engelhard0@gmail.com</a>
+      <a href="../assets/Jonathan_Engelhard_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </footer>
+</body>
+</html>

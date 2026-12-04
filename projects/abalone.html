@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abalone AI | Jonathan Engelhard</title>
+  <meta name="description" content="An AI for the marble-pushing board game, tuned by playing itself.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Link previews need absolute URLs; update them if the site's address changes. -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Abalone AI | Jonathan Engelhard">
+  <meta property="og:description" content="An AI for the marble-pushing board game, tuned by playing itself.">
+  <meta property="og:url" content="https://jonotopo.github.io/Portfolio/projects/abalone.html">
+  <meta property="og:image" content="https://jonotopo.github.io/Portfolio/assets/img/tiles/abalone.jpg">
+  <link rel="icon" href="../assets/img/jfe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Apply a saved theme before first paint so the page doesn't flash the wrong colours. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) { /* storage blocked: fall back to the system setting */ }
+  </script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name nav-home" href="../" aria-label="Jonathan Engelhard, home">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-width="5">
+            <path class="logo-arc-blue" d="M24 14 A42 42 0 0 1 90 58"/>
+            <path class="logo-arc-green" d="M10 64 A42 42 0 0 0 62 92"/>
+          </g>
+          <g transform="translate(5.7 9) scale(.82)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 24 C40 18 70 13 96 12" stroke-width="8"/>
+            <path d="M50 19 C56 40 61 62 54 76 C47 89 29 86 25 66" stroke-width="10"/>
+            <path d="M63 47 L83 46" stroke-width="7"/>
+            <path d="M67 80 C78 79 89 78 99 75.5" stroke-width="8"/>
+          </g>
+        </svg>
+        <span>Jonathan Engelhard</span>
+      </a>
+      <a class="nav-back" href="../#projects">All projects</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="container detail">
+    <!-- Abalone AI (checked against both repos Nov 27 2026). The term-project repo is private, so the only link
+         is the public post-mortem. The C++ rewrite was written entirely by Claude Code: keep that credit.
+         The class tournament result is deliberately left out. -->
+    <p class="meta">BCIT COMP 3981 · Team of 3 · Mar – Apr 2026</p>
+    <h1>Abalone AI</h1>
+    <p class="lead">
+      An AI that plays the marble-pushing board game Abalone against other teams' AIs, with a time limit on
+      every move. It searches ahead with alpha-beta minimax and iterative deepening, remembers positions
+      it has already scored in a transposition table, and judges boards with heuristics tuned for each
+      starting layout. Their weights were learned by temporal-difference learning from self-play.
+    </p>
+    <div class="button-row">
+      <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
+      <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
+      <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
+    </div>
+    <figure class="detail-media">
+      <!-- Recorded from the browser version Dec 4 2026: every position of one exhibition match (Belgian Daisy, 0.5 s a
+           move, 80-move limit), replayed at 4 moves a second with the settings hidden. -->
+      <video class="project-video" src="../assets/video/abalone.mp4" muted loop playsinline controls
+             preload="metadata" data-autoplay
+             aria-label="23-second replay of an 80-move Abalone game between two AIs: black pushes 5 white marbles off the board and loses 3"></video>
+      <figcaption class="note">
+        A whole game between two AIs: the neural network (black) beats my heuristic (white), 5 marbles to 3.
+      </figcaption>
+    </figure>
+    <div class="detail-body">
+      <div>
+        <p>
+          My part: most of the board and move generation, the self-play trainer that tuned the weights, my
+          own evaluation function (marble cohesion, push threats and game phases), aspiration windows in the
+          search, and a fix for a transposition-table bug that froze games we were winning. Prabh wrote most
+          of the search and the transposition table, and Anthony most of the main trainer.
+        </p>
+        <h2>Post-mortem: how much did Python cost us?</h2>
+        <p>
+          Afterwards, I had Claude Code rewrite the engine in C++ with bitboards instead of our dictionary
+          board, keeping my heuristic and our trained weights. It plays the same moves as the Python version
+          on about 34,000 test positions. It's compiled to WebAssembly, so you can play against it in your browser.
+        </p>
+        <!-- From nnue/README.md in the post-mortem repo, round 1: 125 + 125 + 126 wins over three layouts of 140. -->
+        <p>
+          The browser version now plays with a small neural network (NNUE) trained on the engine's own games.
+          The first one beat my heuristic in 376 of 420 games, and two more rounds of training made it stronger.
+        </p>
+        <table class="results-table">
+          <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Python</th><th scope="col">C++</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Positions per second</th><td>~6,000</td><td>~3.7 million</td></tr>
+            <tr><th scope="row">Search depth in 5 s</th><td>4</td><td>9</td></tr>
+            <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside aria-label="Details">
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Alpha-beta search</li><li>TD learning</li><li>C++</li><li>Bitboards</li><li>Claude Code</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="../#projects">All projects</a>
+      <a href="mailto:j.engelhard0@gmail.com">j.engelhard0@gmail.com</a>
+      <a href="../assets/Jonathan_Engelhard_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </footer>
+</body>
+</html>

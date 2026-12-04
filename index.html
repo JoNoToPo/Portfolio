@@ -77,8 +77,8 @@
         <p class="eyebrow">Vancouver, BC · Graduating December 2026</p>
         <h1 id="hero-title">Jonathan Engelhard</h1>
         <p class="pitch">
-          Developer in BCIT's AI &amp; Machine Learning option. I build playful, interactive software,
-          like a webcam instrument you play with your hands.
+          I'm a developer in BCIT's AI &amp; Machine Learning option, and I love making things, whatever the medium. I
+          trained as an actor, I play music, and now I build software, like a webcam instrument you play with your hands.
         </p>
         <div class="button-row">
           <a class="btn btn-primary" href="assets/Jonathan_Engelhard_Resume.pdf">Resume (PDF)</a>
@@ -89,445 +89,115 @@
       </div>
     </section>
 
-    <!-- ===== Featured projects ===== -->
+    <!-- ===== Projects ===== -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 id="projects-title">Projects</h2>
+        <div class="heading-row">
+          <h2 id="projects-title">Projects</h2>
+          <!-- Shown by script.js when the previews are allowed to play. -->
+          <button class="preview-toggle" type="button" hidden>Pause previews</button>
+        </div>
         <!-- The one place the site states how Jonathan uses Claude Code; see the Claude Code rule in DECISIONS.md. -->
         <p class="section-intro">
           Most of these run in your browser. Try them. These days my main tool is Claude Code: I design the features,
           direct and review the code, and test it by using what I build.
         </p>
 
-        <!-- Index: every project, grouped by type. The header's "Projects" link brings you back here. -->
-        <nav class="project-index" aria-label="Projects by type">
-          <div>
-            <a class="index-title" href="#projects-games">Games and music</a>
-            <ul>
-              <li><a href="#synth-conductor">Synth Conductor</a></li>
-              <li><a href="#rewrite">Rewrite</a></li>
-              <li><a href="#paradax">Paradax</a></li>
-            </ul>
-          </div>
-          <div>
-            <a class="index-title" href="#projects-ai">AI and machine learning</a>
-            <ul>
-              <li><a href="#abalone">Abalone AI</a></li>
-              <li><a href="#insurance-claims">Insurance claim prediction</a></li>
-              <li><a href="#pantrypilot">PantryPilot</a></li>
-            </ul>
-          </div>
-          <div>
-            <a class="index-title" href="#projects-apps">Apps and services</a>
-            <ul>
-              <li><a href="#gamify-life">Gamify Life</a></li>
-              <li><a href="#drone3pov">Drone3POV</a></li>
-            </ul>
-          </div>
-        </nav>
-
+        <!-- Each tile links to the project's own page in projects/, which holds the full write-up. The title link
+             covers the whole tile (see .tile in styles.css); the second link goes straight to the live version.
+             The clips are silent previews that play while they're near the middle of the screen (see script.js). -->
         <h3 class="group-title" id="projects-games">Games and music</h3>
-        <div class="project-grid">
-          <!-- Synth Conductor gets the large card: heading first, then the video at full card width, then the details. -->
-          <article id="synth-conductor" class="card project project-wide project-featured">
-            <div class="project-header">
-              <p class="meta">Personal project · Oct 2026 – present</p>
-              <h4>Synth Conductor</h4>
-              <p>
-                A free browser instrument you play with your webcam. Your left hand picks chords and your right
-                hand shapes the sound. No account, no install, no tracking.
-              </p>
-            </div>
-            <div class="wide-media">
-              <!-- Has audio, but starts muted: browsers block autoplay with sound. -->
-              <video class="project-video" id="synth-video" src="assets/video/synth-conductor.mp4" muted loop playsinline controls
-                     preload="metadata" data-autoplay
-                     aria-label="20-second clip of Jonathan playing Synth Conductor: his left hand changes chords and his right hand shapes the sound, while the on-screen keyboard and chord name update"></video>
-              <!-- Hidden until script.js wires it up; without JS the video's own controls still unmute. -->
-              <button class="btn sound-toggle" type="button" data-video="synth-video" aria-pressed="false" hidden>
-                Turn on sound
-              </button>
-            </div>
-            <!-- Below the video: the description on the left, a side column for tags, credit and links on the right. -->
-            <div class="project-body featured-body">
-              <div class="featured-text">
-                <p>
-                  Hand tracking (MediaPipe, in a Web Worker) runs entirely in the browser, so the camera image never
-                  leaves your computer, and the sound is synthesised live with the Web Audio API. Thumb and wrist twists
-                  build 9ths, 6ths and altered chords, with voice leading between them. It also plays other synths over
-                  MIDI, records chord loops, exports .mid files and has a 10-step tutorial.
-                </p>
-                <!-- Based on Jonathan's own wording (Nov 3 2026). Repo: 72 commits in 7 days, 64 co-authored with Claude.
-                     The audio is plain Web Audio; it does NOT use Tone.js. -->
-                <p>
-                  I built it with Claude Code. I designed the gestures, the chord system and how it should feel to play,
-                  then directed and reviewed the code, testing it by playing on camera and reworking it over 70+ commits.
-                </p>
-              </div>
-              <div class="featured-aside">
-                <ul class="tags" aria-label="Technologies">
-                  <li>JavaScript</li><li>MediaPipe</li><li>Web Audio</li><li>Web MIDI</li><li>Claude Code</li><li>GitHub Actions</li>
-                </ul>
-                <p class="credit">
-                  Made with permission from Eric Wei, creator of
-                  <a href="https://indecisiveeric.com/gesture-synth">Gesture Synth</a>.
-                </p>
-                <p class="note">Needs a webcam. Works in Chrome, Edge and Brave.</p>
-                <div class="button-row">
-                  <a class="btn btn-primary" href="https://jonotopo.github.io/synth-conductor/">Try it live</a>
-                  <a class="btn" href="https://github.com/JoNoToPo/synth-conductor">Code</a>
-                </div>
-              </div>
+        <div class="tile-grid">
+          <article class="tile" id="synth-conductor">
+            <video src="assets/video/tiles/synth-conductor.mp4" poster="assets/img/tiles/synth-conductor.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/synth-conductor.html">Synth Conductor</a></h4>
+              <p>A browser instrument you play with your hands through a webcam.</p>
+              <a class="tile-action" href="https://jonotopo.github.io/synth-conductor/" aria-label="Play it live: Synth Conductor">Play it live</a>
             </div>
           </article>
-
-          <article id="rewrite" class="card project">
-            <!-- No autoplay attribute: script.js starts it only if the visitor allows motion. -->
-            <video class="project-video" src="assets/video/rewrite.mp4" muted loop playsinline controls
-                   preload="metadata" data-autoplay
-                   aria-label="13-second gameplay clip of Rewrite running in the browser"></video>
-            <div class="project-body">
-              <p class="meta">BCIT COMP 1510 · Mar – Apr 2025</p>
-              <h4>Rewrite</h4>
-              <p>
-                A story-based puzzle game about rewriting history with a time machine. It's drawn in procedurally
-                generated ASCII, and the "rewrite" action adds or removes walls and deliberately glitches the screen.
-              </p>
-              <!-- The 2026 browser port and persistent timeline were written by Claude Code (Claude co-authored
-                   commits); the 2025 game and its 148 tests are Jonathan's. -->
-              <p>
-                I wrote the game and its 148 unit tests in 2025. In 2026 I had Claude Code port it to the browser
-                with Pyodide and make your choices carry over between playthroughs, so the targets change
-                depending on what you did last time.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>Unit testing</li><li>Pyodide</li><li>Claude Code</li>
-              </ul>
-              <div class="button-row">
-                <a class="btn btn-primary" href="https://jonotopo.github.io/COMP-1510-Term-Project-Rewrite/">Play in browser</a>
-                <a class="btn" href="https://github.com/JoNoToPo/COMP-1510-Term-Project-Rewrite">Code</a>
-              </div>
+          <article class="tile" id="rewrite">
+            <video src="assets/video/tiles/rewrite.mp4" poster="assets/img/tiles/rewrite.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/rewrite.html">Rewrite</a></h4>
+              <p>A time-travel puzzle game drawn in procedurally generated ASCII.</p>
+              <a class="tile-action" href="https://jonotopo.github.io/COMP-1510-Term-Project-Rewrite/" aria-label="Play the game: Rewrite">Play the game</a>
             </div>
           </article>
-
-          <article id="paradax" class="card project">
-            <video class="project-video" src="assets/video/paradax.mp4" muted loop playsinline controls
-                   preload="metadata" data-autoplay
-                   aria-label="26-second clip of Paradax's tutorial levels: the player drags and resizes the game window to find the Next Level button"></video>
-            <div class="project-body">
-              <p class="meta">BCIT COMP 2522 · Sep – Dec 2025</p>
-              <h4>Paradax</h4>
-              <p>
-                A puzzle game you solve by moving and resizing the game window itself. One box follows the
-                window's width, another follows its left edge. 16 levels, and progress saves automatically.
-              </p>
-              <!-- The 2026 screen scaling and release packaging were written by Claude Code (Claude co-authored
-                   commits); the 2025 game and its code-quality setup are Jonathan's. -->
-              <p>
-                I built it with SOLID design in mind, and checked it with Checkstyle, SpotBugs, PMD and JaCoCo in
-                Gradle. In 2026 I had Claude Code make it scale to any screen, placing things by percentages of the
-                window instead of pixels, and package it as a download.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Java 24</li><li>JavaFX</li><li>Gradle</li><li>Claude Code</li>
-              </ul>
-              <!-- The exe isn't code-signed, so Windows SmartScreen warns on first launch. -->
-              <p class="note">
-                Windows only, about 40 MB. Unzip and run <code>Paradax.exe</code>. Windows may warn about an
-                unknown publisher; choose "More info" → "Run anyway".
-              </p>
-              <div class="button-row">
-                <!-- /releases/latest always points at the newest GitHub Release, so new builds need no site change. -->
-                <a class="btn btn-primary" href="https://github.com/JoNoToPo/COMP-2522-202530-Term-Project-Paradax/releases/latest">Download from GitHub</a>
-                <a class="btn" href="https://github.com/JoNoToPo/COMP-2522-202530-Term-Project-Paradax">Code</a>
-              </div>
+          <article class="tile" id="paradax">
+            <video src="assets/video/tiles/paradax.mp4" poster="assets/img/tiles/paradax.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/paradax.html">Paradax</a></h4>
+              <p>A puzzle game you solve by moving and resizing its window.</p>
+              <a class="tile-action tile-download" href="https://github.com/JoNoToPo/COMP-2522-202530-Term-Project-Paradax/releases/latest" aria-label="Download for Windows: Paradax">Download for Windows</a>
             </div>
           </article>
         </div>
 
         <h3 class="group-title" id="projects-ai">AI and machine learning</h3>
-        <div class="project-grid">
-          <!-- Abalone AI (checked against both repos Nov 27 2026). The term-project repo is private, so the only link
-               is the public post-mortem. The C++ rewrite was written entirely by Claude Code: keep that credit.
-               The class tournament result is deliberately left out. -->
-          <article id="abalone" class="card project project-split">
-            <div class="project-body">
-              <p class="meta">BCIT COMP 3981 · Team of 3 · Mar – Apr 2026</p>
-              <h4>Abalone AI</h4>
-              <div class="featured-body">
-                <div class="featured-text">
-                  <p>
-                    An AI that plays the marble-pushing board game Abalone against other teams' AIs, with a time limit on
-                    every move. It searches ahead with alpha-beta minimax and iterative deepening, remembers positions
-                    it has already scored in a transposition table, and judges boards with heuristics tuned for each
-                    starting layout. Their weights were learned by temporal-difference learning from self-play.
-                  </p>
-                  <p>
-                    My part: most of the board and move generation, the self-play trainer that tuned the weights, my
-                    own evaluation function (marble cohesion, push threats and game phases), aspiration windows in the
-                    search, and a fix for a transposition-table bug that froze games we were winning. Prabh wrote most
-                    of the search and the transposition table, and Anthony most of the main trainer.
-                  </p>
-                  <ul class="tags" aria-label="Technologies">
-                    <li>Python</li><li>Alpha-beta search</li><li>TD learning</li><li>C++</li><li>Bitboards</li><li>Claude Code</li>
-                  </ul>
-                </div>
-                <!-- A real position from the browser game (AI vs AI, move 70), redrawn as an SVG so it stays sharp. -->
-                <figure class="board-figure">
-                  <img src="assets/img/abalone-board.svg" width="544" height="472" loading="lazy"
-                       alt="Hexagonal Abalone board mid-game, with black marbles packed at the lower left pressing against white marbles in the centre">
-                  <figcaption class="note">Mid-game in the browser version, AI against AI.</figcaption>
-                </figure>
-              </div>
-              <!-- Second row: what the C++ rewrite changed, with the numbers beside it. -->
-              <div class="featured-body postmortem">
-                <div class="featured-text">
-                  <h5>Post-mortem: how much did Python cost us?</h5>
-                  <p>
-                    Afterwards, I had Claude Code rewrite the engine in C++ with bitboards instead of our dictionary
-                    board, keeping my heuristic and our trained weights. It plays the same moves as the Python version
-                    on about 34,000 test positions. It's compiled to WebAssembly, so you can play against it in your browser.
-                  </p>
-                  <!-- From nnue/README.md in the post-mortem repo, round 1: 125 + 125 + 126 wins over three layouts of 140. -->
-                  <p class="note">
-                    The browser version now plays with a small neural network (NNUE) trained on the engine's own games.
-                    The first one beat my heuristic in 376 of 420 games, and two more rounds of training made it stronger.
-                  </p>
-                  <div class="button-row">
-                    <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
-                    <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
-                    <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
-                  </div>
-                </div>
-                <table class="results-table">
-                  <caption class="visually-hidden">Python term project compared with the C++ rewrite</caption>
-                  <thead>
-                    <tr><th scope="col"></th><th scope="col">Python</th><th scope="col">C++</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Positions per second</th><td>~6,000</td><td>~3.7 million</td></tr>
-                    <tr><th scope="row">Search depth in 5 s</th><td>4</td><td>9</td></tr>
-                    <tr><th scope="row">Head to head, 1 s a move</th><td>0 wins</td><td>6 of 6</td></tr>
-                  </tbody>
-                </table>
-              </div>
+        <div class="tile-grid">
+          <article class="tile" id="pantrypilot">
+            <video src="assets/video/tiles/pantrypilot.mp4" poster="assets/img/tiles/pantrypilot.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/pantrypilot.html">PantryPilot</a></h4>
+              <p>A phone app that turns grocery receipts into a pantry and plans meals.</p>
+              <a class="tile-action" href="https://web-production-af0b8164.up.railway.app/" aria-label="Try the app: PantryPilot">Try the app</a>
             </div>
           </article>
-
-          <!-- From Jonathan's COMP 4983 write-up (Nov 19 2026). The models are Allen's and Marvin's; Jonathan's part is
-               evaluation and strategy. Repo is private, so no code link. Results are cross-validated, so keep saying so. -->
-          <article id="insurance-claims" class="card project project-split">
-            <div class="project-body">
-              <p class="meta">BCIT COMP 4983 · Team of 3 · Fall 2026</p>
-              <h4>Insurance claim prediction</h4>
-              <p>
-                Predicting yearly car-insurance claim amounts from 18 unlabelled features and 70,000 training rows, where
-                95% of customers claim nothing. Our best model's mean absolute error was 98.79 in cross-validation.
-              </p>
-              <p>
-                My part: evaluation and strategy. I caught a data leak that made our training scores look better than
-                they were, and compared models with repeated cross-validation, which showed most of our "improvements"
-                were noise. I also engineered features from the data's duplicate rows and year-to-year records that cut
-                our best model's error from 99.50 to 98.79. Teammates built the preprocessing and the SVM, XGBoost and
-                LightGBM models.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>pandas</li><li>Claude Code</li>
-              </ul>
+          <article class="tile" id="abalone">
+            <video src="assets/video/tiles/abalone.mp4" poster="assets/img/tiles/abalone.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/abalone.html">Abalone AI</a></h4>
+              <p>An AI for the marble-pushing board game, tuned by playing itself.</p>
+              <a class="tile-action" href="https://jonotopo.github.io/AbalonePostMortem/" aria-label="Play against it: Abalone AI">Play against it</a>
             </div>
           </article>
-
-          <!-- Working prototype, still in progress (checked against the repo Nov 19 2026). The models and agent are
-               team work; "My part" lists only features from Jonathan's own commits. The repo is private, so no
-               Code link until the team makes it public. -->
-          <article id="pantrypilot" class="card project project-upcoming">
-            <!-- The team's 3-minute narrated demo (from Jonathan, Dec 1 2026), re-encoded to 720p. It has speech and
-                 burnt-in captions, so unlike the other clips it doesn't autoplay and keeps its sound. -->
-            <video class="project-video" src="assets/video/pantrypilot-demo.mp4" poster="assets/img/pantrypilot-poster.jpg"
-                   controls playsinline preload="none"
-                   aria-label="3-minute narrated PantryPilot demo with captions: scanning a receipt, scanning loose produce, the pantry sorted by expiry, and the meal planner, with the team's test results"></video>
-            <div class="project-body">
-              <p class="meta"><span class="status-badge">In progress</span> BCIT COMP 4989 · Team of 4 · Fall 2026</p>
-              <h4>PantryPilot</h4>
-              <p>
-                Our capstone AI project: an installable phone app that turns a photo of a grocery receipt into a pantry
-                with estimated best-before dates, then plans meals that use food before it spoils.
-              </p>
-              <p>
-                The working prototype reads receipts with a Donut model we're fine-tuning, looks items up in Open Food
-                Facts, estimates best-before dates from USDA FoodKeeper data, and spots loose produce with a YOLO
-                detector running in the browser. A LangGraph planner drafts the week's meals, and a rule-based critic
-                rejects any that use missing food or allergens.
-              </p>
-              <p>
-                My part so far: a labelling loop where people fix the detector's boxes on their grocery photos, and
-                the corrected photos become training data for our detector, exported as a YOLO dataset or sent to
-                Roboflow (people can switch sharing off and delete their photos). I also tested an open-vocabulary
-                detector on real photos and dropped it when it missed too much.
-              </p>
-              <p>
-                On the app side: shopping trips with a grocery list ranked by expiring food, daily push notifications
-                for food past its best-before date, editing pantry items, and a Profile tab for household members.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>FastAPI</li><li>React</li><li>LangGraph</li><li>Donut</li><li>YOLO</li><li>Roboflow</li><li>Supabase</li><li>Web Push</li><li>Claude Code</li>
-              </ul>
-              <!-- Live on Railway (link from Jonathan, Nov 27 2026). Links to the landing page, not /app, which needs a login. -->
-              <!-- Jonathan (Nov 27 2026): the live version doesn't run the receipt reader or grocery detector models yet
-                   (no good free hosting found); everything else works, including notifications. Update when they deploy. -->
-              <p class="note">
-                Working prototype. Create an account to try it. The live version doesn't run the receipt reader or the
-                grocery detector yet while we look for free hosting for the models; everything else works, including
-                notifications.
-              </p>
-              <div class="button-row">
-                <a class="btn btn-primary" href="https://web-production-af0b8164.up.railway.app/">Try it live</a>
-              </div>
+          <article class="tile" id="insurance-claims">
+            <!-- One clip per theme; styles.css hides the other, and a hidden clip is never downloaded. -->
+            <video class="only-dark" src="assets/video/tiles/insurance-claims-dark.mp4" poster="assets/img/tiles/insurance-claims-dark.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <video class="only-light" src="assets/video/tiles/insurance-claims-light.mp4" poster="assets/img/tiles/insurance-claims-light.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/insurance-claims.html">Insurance claim prediction</a></h4>
+              <p>Predicting car-insurance claims when 95% of customers claim nothing.</p>
             </div>
           </article>
         </div>
 
-        <h3 class="group-title" id="projects-apps">Apps and services</h3>
-        <div class="project-grid">
-          <!-- Gamify Life gets its own row so its UI is readable. -->
-          <article id="gamify-life" class="card project project-wide">
-            <div class="wide-media">
-              <!-- Cut from the team's demo video; audio removed on purpose. -->
-              <video class="project-video" src="assets/video/gamify-life.mp4" muted loop playsinline controls
-                     preload="metadata" data-autoplay
-                     aria-label="25-second clip of Gamify Life: a parent creates a chore with an AI-generated icon and updates a reward, a kid claims it, and the parent reviews the claim"></video>
-            </div>
-            <div class="project-body">
-              <p class="meta">BCIT COMP 2800 · May – Jun 2025</p>
-              <h4>Gamify Life</h4>
-              <p>
-                A web app that lets parents turn chores and responsibilities into a game for their kids, with logos
-                generated by the DALL-E 3 API.
-              </p>
-              <p>I led a team of 5 and ran Scrum with SMART tasks and daily check-ins.</p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Node.js</li><li>Express</li><li>MongoDB</li><li>JavaScript</li><li>Tailwind</li><li>OpenAI API</li>
-              </ul>
-              <!-- No live link: the Render deployment's MongoDB Atlas cluster was deleted (Nov 2026). -->
-              <div class="button-row">
-                <!-- Repo lives on a teammate's account. -->
-                <a class="btn" href="https://github.com/ivanekavalashvili/2800-202510-DTC02">Code</a>
-              </div>
+        <h3 class="group-title" id="projects-apps">Apps and experiments</h3>
+        <div class="tile-grid">
+          <article class="tile" id="gamify-life">
+            <video src="assets/video/tiles/gamify-life.mp4" poster="assets/img/tiles/gamify-life.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/gamify-life.html">Gamify Life</a></h4>
+              <p>A web app that turns kids' chores into a game.</p>
             </div>
           </article>
-
-          <!-- Drone3POV (repo checked Nov 27 2026; outcome from Jonathan, Dec 1 2026). Course number is from the team's
-               Drive folder name. Jonathan's 9 commits have no Claude co-author, so no Claude Code tag. The follow flight
-               never happened: keep the "What happened" paragraph honest if this card is edited. -->
-          <article id="drone3pov" class="card project project-wide">
-            <div class="wide-media">
-              <!-- Cut from the team's phone videos (Dec 1 2026), sound removed. Teammates appear in the last shot. -->
-              <video class="project-video" src="assets/video/drone3pov.mp4" muted loop playsinline controls
-                     preload="metadata" data-autoplay
-                     aria-label="15-second clip: a laptop draws a detection box around a person, then a close-up of the feed shows the bearing and distance to them (about 2 metres) and the follow command, then the drone takes off indoors, drifts and lands"></video>
+          <article class="tile" id="drone3pov">
+            <video src="assets/video/tiles/drone3pov.mp4" poster="assets/img/tiles/drone3pov.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/drone3pov.html">Drone3POV</a></h4>
+              <p>A follow-me drone service, and what happened when we tried to fly it.</p>
             </div>
-            <div class="project-body">
-              <p class="meta">BCIT COMP 4737 · Nov 2026</p>
-              <h4>Drone3POV</h4>
-              <p>
-                A follow-me drone service. An API call starts a session, and a small DJI drone follows one consenting
-                person from behind and records them. A FastAPI cloud API handles accounts, sessions and safety limits,
-                a laptop runs person detection and the follow controller, and an Android app flies the drone through
-                DJI's SDK. The cloud never sits inside the control loop.
-              </p>
-              <p>
-                My part: I started the API and its drone adapter, split the project into those pieces, and built the
-                backend (accounts, database, usage tracking), the Swagger docs, a Railway deploy that refuses unsafe
-                production settings, simulator endpoints in the Android app, and streaming the drone's camera.
-              </p>
-              <p>
-                What happened: we were lent an original Mavic Mini instead of the Mini 2 we had built for, and the right
-                cable didn't arrive until three days after our planned test flight. Indoors it drifted badly after
-                takeoff, both up and sideways, and we had to return it before we could fly again. So it never followed
-                anyone on its own, but the API, the console, the detection and the follow controller all worked.
-              </p>
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li><li>FastAPI</li><li>Computer vision</li><li>Kotlin</li><li>DJI Mobile SDK</li><li>Railway</li>
-              </ul>
-              <div class="button-row">
-                <a class="btn btn-primary" href="https://github.com/JoNoToPo/Drone3POV">Code</a>
-                <a class="btn" href="https://drone3pov-production.up.railway.app/doc/">API docs</a>
-              </div>
+          </article>
+          <article class="tile" id="desmos">
+            <video src="assets/video/tiles/desmos.mp4" poster="assets/img/tiles/desmos.jpg" width="640" height="360"
+                   muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+            <div>
+              <h4><a href="projects/desmos.html">Math in Desmos</a></h4>
+              <p>Games and a trig tool built entirely from equations.</p>
+              <a class="tile-action" href="https://www.desmos.com/calculator/e36726e250" aria-label="Play in Desmos: Avoid the Squares">Play in Desmos</a>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Desmos (made mostly before learning to program) ===== -->
-    <section class="section section-alt" id="desmos" aria-labelledby="desmos-title">
-      <div class="container">
-        <h2 id="desmos-title">Before code: math in Desmos</h2>
-        <p class="section-intro">
-          I built these in the Desmos graphing calculator, mostly before I started programming. Everything on screen,
-          game logic included, is equations.
-        </p>
-
-        <div class="desmos-grid">
-          <article class="card desmos-card">
-            <!-- The still doubles as the poster for visitors who don't get autoplay. -->
-            <video src="assets/video/desmos-avoid-the-squares.mp4" poster="assets/img/desmos-avoid-the-squares.jpg"
-                   muted loop playsinline controls preload="metadata" data-autoplay
-                   aria-label="24-second clip of Avoid the Squares: starting the game with the PLAY switch, then dodging coloured squares through levels 10 and 11 until game over"></video>
-            <div class="project-body">
-              <p class="meta">July 2024</p>
-              <h3>Avoid the Squares</h3>
-              <p>
-                A dodging game with levels that get harder, a choice of lives and difficulty, and a level select you
-                unlock by beating level 10. A folder inside explains how it works.
-              </p>
-              <div class="button-row">
-                <a class="btn btn-primary" href="https://www.desmos.com/calculator/e36726e250">Play in Desmos</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card desmos-card">
-            <!-- The still doubles as the poster for visitors who don't get autoplay. -->
-            <video src="assets/video/desmos-tank.mp4" poster="assets/img/desmos-tank.jpg" muted loop playsinline controls
-                   preload="metadata" data-autoplay
-                   aria-label="24-second clip of the Desmos tank firing: muzzle flashes, shells, a laser and smoke over moving grass"></video>
-            <div class="project-body">
-              <p class="meta">Grade 11 · 2016</p>
-              <h3>Tank</h3>
-              <p>A tank scene with shells, a laser, enemy attacks and moving grass, all driven by sliders.</p>
-              <div class="button-row">
-                <a class="btn" href="https://www.desmos.com/calculator/4ee7326473">Open in Desmos</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card desmos-card">
-            <!-- The still doubles as the poster for visitors who don't get autoplay. -->
-            <video src="assets/video/desmos-trig.mp4" poster="assets/img/desmos-trig.jpg"
-                   muted loop playsinline controls preload="metadata" data-autoplay
-                   aria-label="36-second clip of the trig tool: dragging the radians slider moves a point around the unit circle while the degrees, slope and sine or cosine wave update alongside"></video>
-            <div class="project-body">
-              <p class="meta">July 2024</p>
-              <h3>Radians and trig explained</h3>
-              <p>
-                An interactive tool for teachers and students to visualise trigonometry and see what it's for. Move
-                the angle and watch the unit circle unroll into a sine wave, alongside the Pythagorean theorem, the
-                cosine law and a radians-to-degrees converter.
-              </p>
-              <div class="button-row">
-                <a class="btn" href="https://www.desmos.com/calculator/c492f873f2">Try it in Desmos</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="desmos-more">
-          Also: <a href="https://www.desmos.com/calculator/cbf4edf206">Spinning Coin</a>, a coin with spin and width
-          sliders, and <a href="https://www.desmos.com/calculator/45f1ae8147">Pizza Math</a>, which works out the best
-          local pizza deal per square inch and per meal. I later rebuilt Pizza Math as a simple Android app in Kotlin, with
-          Jetpack Compose and Room, in BCIT's mobile development course (COMP 3717).
-        </p>
       </div>
     </section>
 
@@ -536,55 +206,32 @@
       <div class="container">
         <h2 id="industry-title">Industry work</h2>
         <div class="industry-grid">
-          <article class="card industry">
+          <article class="card industry" id="hiips360">
             <p class="meta">Sep 2026 – present · Team of 5</p>
             <h3>HIIPS360 for WorkSafeBC</h3>
-            <p class="role">Client liaison and developer · BCIT Industry Sponsored Student Project</p>
+            <p class="role">Client liaison and developer</p>
             <p>
-              A prototype progressive web app for WorkSafeBC field officers. It turns long hazard-inspection PDFs
-              into guidance for site visits, from picking the right protocol sheet to a findings PDF. Every AI
-              suggestion is something the officer confirms, edits or sets aside.
+              A prototype app that turns long hazard-inspection PDFs into guidance for officers on site visits. I built
+              the job sites flow, and a hazard log where Gemini writes up a hazard from the officer's photo.
             </p>
-            <!-- Checked against the repo Nov 19 2026: Jonathan's 15 commits (13 co-authored with Claude). The original
-                 Gemini sheet suggestions are a teammate's; the photo write-up on Log hazard is Jonathan's. -->
-            <ul class="bullets">
-              <li>Client liaison between the team and WorkSafeBC.</li>
-              <!-- Built with Claude Code (Jonathan, Nov 27 2026). Per the Claude Code rule in DECISIONS.md, features he
-                   designed and directed get no per-bullet credit; the tag and the Projects intro cover it. -->
-              <li>Built the job sites flow and protocol-sheet selection, including jobs with several sheets and adding all of Gemini's suggested sheets at once (React).</li>
-              <li>Built Log hazard: Gemini writes up a new hazard from the officer's photo for them to edit, and the app offers matching hazards already on the job.</li>
-              <!-- Confirmed by Jonathan Nov 3 2026: every member generates their Trello tasks with Claude; working
-                   prototype on localhost in early Nov, project due Dec 2026. -->
-              <li>Used Claude, like the rest of the team, to generate Trello tasks and prototype quickly; the team had a working MVP a month before the December deadline.</li>
-              <li>Team features include Gemini suggesting protocol sheets from a description or site photo, a findings PDF export and an installable app.</li>
-            </ul>
-            <ul class="tags" aria-label="Technologies">
-              <li>React</li><li>Vite</li><li>Express</li><li>MongoDB</li><li>Gemini API</li><li>Claude Code</li>
-            </ul>
-            <p class="note">Prototype only, not a WorkSafeBC system. Register an account to try it.</p>
             <div class="button-row">
-              <a class="btn btn-primary" href="https://comp4800g09worksafebchiips360-production.up.railway.app/">Try it live</a>
-              <a class="btn" href="https://github.com/anthonyherradura/comp_4800_g09_worksafebc_HIIPS360">Code</a>
+              <a class="btn btn-primary" href="projects/hiips360.html">Read more</a>
+              <a class="btn" href="https://comp4800g09worksafebchiips360-production.up.railway.app/">Try it live</a>
             </div>
           </article>
 
-          <article class="card industry">
+          <article class="card industry" id="act">
             <p class="meta">Apr 2026 · Practicum</p>
             <h3>Autism Community Training (ACT)</h3>
             <p class="role">Main client liaison · WordPress</p>
             <p>
-              <a href="https://www.actcommunity.ca/">ACT</a> is a B.C. non-profit offering evidence-informed autism
-              training and resources. Our team reworked their site on a staging copy.
+              ACT is a B.C. non-profit offering autism training and resources. Our team reworked their site on a staging
+              copy, and the changes are now live. I was the main contact with ACT, and worked on the new navbar and the
+              home, workshop, courses and family navigation pages.
             </p>
-            <ul class="bullets">
-              <li>Acted as the team's main contact with ACT.</li>
-              <li>Overhauled the navbar, home page and "Informative Workshops &amp; Presentations" page.</li>
-              <li>Built new Courses and "Navigation Support for Families" pages, and replaced the BC information resources.</li>
-              <li>Removed outdated pages and courses, and added the "Visibility Control for LearnDash" and "What The File" plugins.</li>
-            </ul>
-            <ul class="tags" aria-label="Technologies">
-              <li>WordPress</li><li>LearnDash</li>
-            </ul>
+            <div class="button-row">
+              <a class="btn btn-primary" href="https://www.actcommunity.ca/">Visit ACT's website</a>
+            </div>
           </article>
         </div>
       </div>
@@ -597,20 +244,20 @@
         <dl class="skills">
           <div>
             <dt>Languages</dt>
-            <dd><ul class="tags"><li>Python</li><li>JavaScript</li><li>Java</li><li>C</li><li>Kotlin</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></dd>
+            <dd>Python, JavaScript, Java, C, Kotlin, SQL, HTML, CSS</dd>
           </div>
           <div>
             <dt>AI / ML</dt>
             <!-- scikit-learn, LightGBM and pandas: Jonathan's own COMP 4983 experiments and evaluation (Nov 2026). -->
-            <dd><ul class="tags"><li>Machine learning</li><li>scikit-learn</li><li>LightGBM</li><li>pandas</li><li>Cross-validation</li><li>MediaPipe hand tracking</li><li>Gemini API</li><li>OpenAI API (DALL-E 3)</li></ul></dd>
+            <dd>Machine learning, scikit-learn, LightGBM, pandas, cross-validation, MediaPipe hand tracking, Gemini API, OpenAI API (DALL-E 3)</dd>
           </div>
           <div>
             <dt>Frameworks &amp; libraries</dt>
-            <dd><ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Web Audio API</li><li>Web MIDI</li><li>Pyodide</li><li>JavaFX</li></ul></dd>
+            <dd>React, Vite, Node.js, Express, MongoDB, Web Audio API, Web MIDI, Pyodide, JavaFX</dd>
           </div>
           <div>
             <dt>Tools</dt>
-            <dd><ul class="tags"><li>Git</li><li>GitHub Actions &amp; Pages</li><li>Claude Code</li><li>Gradle</li><li>WordPress</li><li>AppSheet</li><li>Firebase</li><li>Figma</li></ul></dd>
+            <dd>Git, GitHub Actions &amp; Pages, Claude Code, Gradle, WordPress, AppSheet, Firebase, Figma</dd>
           </div>
         </dl>
       </div>
@@ -621,17 +268,17 @@
       <div class="container about">
         <div>
           <h2 id="about-title">About</h2>
-          <!-- TODO: draft bio; Jonathan to rewrite in his own voice. -->
+          <!-- From Jonathan's own words, Dec 4 2026. -->
           <p>
-            I'm in my final term of Computer Systems Technology at BCIT, in the AI &amp; Machine Learning option,
-            graduating December 2026. I build things people can play with, like a webcam instrument controlled by
-            hand tracking and a time-travel puzzle game that runs in the browser. I've been client liaison on two
-            real industry projects.
+            I went to acting college for two years and graduated right in the middle of COVID. I became an energy advisor
+            and did that for three years, then came to BCIT for the Computer Systems Technology diploma. While here, I've
+            been client liaison on two industry projects.
           </p>
           <p>
-            Before tech I trained as an actor and worked in customer-facing roles, and I still help lead music,
-            dance and young adults ministries at my church.
+            I also have a background in music. I was in concert band and choir, I sing and play clarinet, guitar and cajon,
+            and I'm picking up piano. On Sundays I dance for worship at my church.
           </p>
+          <p>I love learning new things, making things and being creative, no matter the medium.</p>
         </div>
         <div class="timeline">
           <h3>Education</h3>

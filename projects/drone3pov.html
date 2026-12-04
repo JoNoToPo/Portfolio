@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drone3POV | Jonathan Engelhard</title>
+  <meta name="description" content="A follow-me drone service, and what happened when we tried to fly it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Link previews need absolute URLs; update them if the site's address changes. -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Drone3POV | Jonathan Engelhard">
+  <meta property="og:description" content="A follow-me drone service, and what happened when we tried to fly it.">
+  <meta property="og:url" content="https://jonotopo.github.io/Portfolio/projects/drone3pov.html">
+  <meta property="og:image" content="https://jonotopo.github.io/Portfolio/assets/img/tiles/drone3pov.jpg">
+  <link rel="icon" href="../assets/img/jfe.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Apply a saved theme before first paint so the page doesn't flash the wrong colours. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) { /* storage blocked: fall back to the system setting */ }
+  </script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name nav-home" href="../" aria-label="Jonathan Engelhard, home">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-width="5">
+            <path class="logo-arc-blue" d="M24 14 A42 42 0 0 1 90 58"/>
+            <path class="logo-arc-green" d="M10 64 A42 42 0 0 0 62 92"/>
+          </g>
+          <g transform="translate(5.7 9) scale(.82)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 24 C40 18 70 13 96 12" stroke-width="8"/>
+            <path d="M50 19 C56 40 61 62 54 76 C47 89 29 86 25 66" stroke-width="10"/>
+            <path d="M63 47 L83 46" stroke-width="7"/>
+            <path d="M67 80 C78 79 89 78 99 75.5" stroke-width="8"/>
+          </g>
+        </svg>
+        <span>Jonathan Engelhard</span>
+      </a>
+      <a class="nav-back" href="../#projects">All projects</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="container detail">
+    <!-- Drone3POV (repo checked Nov 27 2026; outcome from Jonathan, Dec 1 2026). Course number is from the team's
+         Drive folder name. Jonathan's 9 commits have no Claude co-author, so no Claude Code tag. The follow flight
+         never happened: keep the "What happened" paragraph honest if this card is edited. -->
+    <p class="meta">BCIT COMP 4737 · Nov 2026</p>
+    <h1>Drone3POV</h1>
+    <p class="lead">
+      A follow-me drone service. An API call starts a session, and a small DJI drone follows one consenting
+      person from behind and records them. A FastAPI cloud API handles accounts, sessions and safety limits,
+      a laptop runs person detection and the follow controller, and an Android app flies the drone through
+      DJI's SDK. The cloud never sits inside the control loop.
+    </p>
+    <div class="button-row">
+      <a class="btn btn-primary" href="https://github.com/JoNoToPo/Drone3POV">Code</a>
+      <a class="btn" href="https://drone3pov-production.up.railway.app/doc/">API docs</a>
+    </div>
+    <div class="detail-media">
+      <!-- Cut from the team's phone videos (Dec 1 2026), sound removed. Teammates appear in the last shot. -->
+      <video class="project-video" src="../assets/video/drone3pov.mp4" muted loop playsinline controls
+             preload="metadata" data-autoplay
+             aria-label="15-second clip: a laptop draws a detection box around a person, then a close-up of the feed shows the bearing and distance to them (about 2 metres) and the follow command, then the drone takes off indoors, drifts and lands"></video>
+    </div>
+    <div class="detail-body">
+      <div>
+        <p>
+          My part: I started the API and its drone adapter, split the project into those pieces, and built the
+          backend (accounts, database, usage tracking), the Swagger docs, a Railway deploy that refuses unsafe
+          production settings, simulator endpoints in the Android app, and streaming the drone's camera.
+        </p>
+        <p>
+          What happened: we were lent an original Mavic Mini instead of the Mini 2 we had built for, and the right
+          cable didn't arrive until three days after our planned test flight. Indoors it drifted badly after
+          takeoff, both up and sideways, and we had to return it before we could fly again. So it never followed
+          anyone on its own, but the API, the console, the detection and the follow controller all worked.
+        </p>
+      </div>
+      <aside aria-label="Details">
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>FastAPI</li><li>Computer vision</li><li>Kotlin</li><li>DJI Mobile SDK</li><li>Railway</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="../#projects">All projects</a>
+      <a href="mailto:j.engelhard0@gmail.com">j.engelhard0@gmail.com</a>
+      <a href="../assets/Jonathan_Engelhard_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </footer>
+</body>
+</html>
