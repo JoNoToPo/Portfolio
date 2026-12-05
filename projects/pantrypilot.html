@@ -82,8 +82,7 @@
         <p>
           It reads receipts with a Donut model we fine-tuned, looks items up in Open Food Facts, estimates
           best-before dates from USDA FoodKeeper data, and spots loose produce with a YOLO detector running in the
-          browser. A LangGraph planner drafts the week's meals, and a rule-based critic checks them for missing
-          food and allergens. On 21 real receipts from one store chain, the reader found 96% of the items, and 80%
+          browser. A LangGraph agent plans the week's meals. On 21 real receipts from one store chain, the reader found 96% of the items, and 80%
           of the food was matched to the right product.
         </p>
         <p>
@@ -96,6 +95,19 @@
           I also built a labelling loop: people fix the detector's boxes on their grocery photos, and the
           corrected photos become training data, exported as a YOLO dataset or sent to Roboflow (people can switch
           sharing off and delete their photos).
+        </p>
+        <!-- Team results from the final report (Dec 2026). The reader is Nathan's and the planner Allen's, so "we". -->
+        <h2>What we found</h2>
+        <p>
+          Generated receipts made the biggest difference. Trained on real receipts alone, the reader matched 17% of
+          food items to the right product. Adding 400 receipts we generated in the store's layout raised that to 83%.
+          Long receipts were unreadable when shrunk to fit the model, so it reads them in overlapping strips instead.
+        </p>
+        <p>
+          The meal planner keeps the LLM out of safety decisions. An LLM suggests meals, then code checks every
+          ingredient, allergy, diet and shopping day, and sends a failing plan back, up to three tries. With a
+          mid-week shop, plans used 94% of the food about to expire. With no shop all week it was 66%, and one plan
+          in five failed every try. The app labels a plan like that as unconfirmed instead of calling it safe.
         </p>
       </div>
       <aside aria-label="Details">
