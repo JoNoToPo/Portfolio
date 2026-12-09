@@ -539,6 +539,51 @@ code {
   color: var(--muted);
 }
 
+/* Row under the description: "Read more" and, on most tiles, a play button. */
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* "Read more" looks like a button, but it's a label: the click lands on the title link stretched over the tile. */
+.tile-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tile-more::after {
+  content: "→";
+  transition: transform 0.15s;
+}
+
+/* Hovering anywhere on the tile (or tabbing to it) fills the label in, to show the whole tile is the link. */
+.tile:hover .tile-more,
+.tile:focus-within .tile-more {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ...unless the pointer is on the play button, which goes somewhere else. */
+.tile:has(.tile-action:hover) .tile-more {
+  background: transparent;
+  color: var(--accent);
+}
+
+.tile:hover .tile-more::after {
+  transform: translateX(3px);
+}
+
 /* Play button. Sits above the stretched link so it can be clicked on its own. */
 .tile-action {
   position: relative;
@@ -546,9 +591,8 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 0.75rem;
   min-height: 2.5rem;
-  padding: 0.4rem 1.1rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-contrast);
@@ -910,6 +954,13 @@ video.only-dark {
   }
   .btn:hover,
   .tile-action:hover {
+    transform: none;
+  }
+  .tile-more,
+  .tile-more::after {
+    transition: none;
+  }
+  .tile:hover .tile-more::after {
     transform: none;
   }
 }
