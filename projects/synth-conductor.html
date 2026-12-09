@@ -65,10 +65,11 @@
     </div>
     <p class="note">Needs a webcam. Works in Chrome, Edge and Brave.</p>
     <div class="detail-media">
-      <!-- Has audio, but starts muted: browsers block autoplay with sound. -->
-      <video class="project-video" id="synth-video" src="../assets/video/synth-conductor.mp4" muted loop playsinline controls
+      <!-- Full captioned demo (Dec 2026). The home-page tile keeps the shorter two-hand clip (tiles/synth-conductor.mp4).
+           Has audio, but starts muted: browsers block autoplay with sound. -->
+      <video class="project-video" id="synth-video" src="../assets/video/synth-conductor-demo.mp4" muted loop playsinline controls
              preload="metadata" data-autoplay
-             aria-label="20-second clip of Jonathan playing Synth Conductor: his left hand changes chords and his right hand shapes the sound, while the on-screen keyboard and chord name update"></video>
+             aria-label="One-minute captioned tour of Synth Conductor: Jonathan picks chords with the number keys and shapes the sound with his right hand, then the video shows the hand tracking, voice leading, extended chords, gesture mapping, instrument builder, modulation matrix and MIDI output"></video>
       <!-- Hidden until script.js wires it up; without JS the video's own controls still unmute. -->
       <button class="btn sound-toggle" type="button" data-video="synth-video" aria-pressed="false" hidden>
         Turn on sound
