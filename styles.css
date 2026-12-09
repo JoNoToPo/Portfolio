@@ -549,15 +549,19 @@ code {
   color: var(--muted);
 }
 
-/* Row under the description: "Read more" on the left and, on most tiles, a play button on the right.
-   margin-top: auto pushes it to the bottom of the tile. */
+/* Row under the description: "Read more" and, on most tiles, a play button. They share the row equally
+   (a lone "Read more" fills it), and margin-top: auto pushes the row to the bottom of the tile. */
 .tile-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.75rem;
+}
+
+.tile-actions > * {
+  flex: 1;
+  justify-content: center;
 }
 
 /* "Read more" looks like a button, but it's a label: the click lands on the title link stretched over the tile. */
@@ -606,6 +610,7 @@ code {
   gap: 0.55rem;
   min-height: 2.5rem;
   padding: 0.4rem 0.95rem;
+  border: 2px solid var(--accent); /* same 2px as "Read more", so the two come out exactly equal */
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-contrast);
@@ -634,7 +639,7 @@ code {
 
 /* Below 1000px three tiles across are too narrow for two buttons (the widest pair needs ~296px), so tiles
    stack in one column, each laid out like a desktop tile. The column is capped so pictures don't get huge on
-   tablets, and the buttons share the row equally so every tile's row looks the same. */
+   tablets. */
 @media (max-width: 1000px) {
   .tile-grid {
     grid-template-columns: 1fr;
@@ -646,11 +651,6 @@ code {
     max-width: 34rem;
     margin-left: auto;
     margin-right: auto;
-  }
-  .tile-more,
-  .tile-action {
-    flex: 1;
-    justify-content: center;
   }
 }
 
