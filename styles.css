@@ -477,8 +477,18 @@ code {
   gap: 1.5rem;
 }
 
+/* Each tile is a column: picture, then text, with the buttons pushed to the bottom. Tiles in a row are
+   stretched to the same height, so their buttons line up however long the description is. */
 .tile {
   position: relative; /* the title link's ::after fills this box */
+  display: flex;
+  flex-direction: column;
+}
+
+.tile > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .tile img,
@@ -539,12 +549,15 @@ code {
   color: var(--muted);
 }
 
-/* Row under the description: "Read more" and, on most tiles, a play button. */
+/* Row under the description: "Read more" on the left and, on most tiles, a play button on the right.
+   margin-top: auto pushes it to the bottom of the tile. */
 .tile-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
 /* "Read more" looks like a button, but it's a label: the click lands on the title link stretched over the tile. */
@@ -619,24 +632,28 @@ code {
   transform: scale(1.04);
 }
 
-/* Phones: a compact list with the picture on the left. */
-@media (max-width: 720px) {
+/* Below 1000px three tiles across are too narrow for two buttons (the widest pair needs ~296px), so tiles
+   stack in one column, each laid out like a desktop tile. The column is capped so pictures don't get huge on
+   tablets, and the buttons share the row equally so every tile's row looks the same. */
+@media (max-width: 1000px) {
   .tile-grid {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 2.25rem;
   }
-  .tile {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.9rem;
-    align-items: start;
+  /* Centred column; the group headings share its width so they line up with the cards' left edge. */
+  .tile-grid,
+  .group-title {
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .tile img,
-  .tile video {
-    aspect-ratio: 1;
-    margin: 0;
+  .tile-more,
+  .tile-action {
+    flex: 1;
+    justify-content: center;
   }
 }
+
 
 /* ==========================================================================
    Project pages (projects/*.html)
