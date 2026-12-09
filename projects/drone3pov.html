@@ -56,23 +56,28 @@
     <!-- Drone3POV (repo checked Nov 27 2026; outcome from Jonathan, Dec 1 2026). Course number is from the team's
          Drive folder name. Jonathan's 9 commits have no Claude co-author, so no Claude Code tag. The follow flight
          never happened: keep the "What happened" paragraph honest if this card is edited. -->
-    <p class="meta">BCIT COMP 4737 · Nov 2026</p>
-    <h1>Drone3POV</h1>
-    <p class="lead">
-      A follow-me drone service. An API call starts a session, and a small DJI drone follows one consenting
-      person from behind and records them. A FastAPI cloud API handles accounts, sessions and safety limits,
-      a laptop runs person detection and the follow controller, and an Android app flies the drone through
-      DJI's SDK. The cloud never sits inside the control loop.
-    </p>
-    <div class="button-row">
-      <a class="btn btn-primary" href="https://github.com/JoNoToPo/Drone3POV">Code</a>
-      <a class="btn" href="https://drone3pov-production.up.railway.app/doc/">API docs</a>
-    </div>
-    <div class="detail-media">
-      <!-- Cut from the team's phone videos (Dec 1 2026), sound removed. Teammates appear in the last shot. -->
-      <video class="project-video" src="../assets/video/drone3pov.mp4" muted loop playsinline controls
-             preload="metadata" data-autoplay
-             aria-label="15-second clip: a laptop draws a detection box around a person, then a close-up of the feed shows the bearing and distance to them (about 2 metres) and the follow command, then the drone takes off indoors, drifts and lands"></video>
+    <!-- Intro text beside the video on wide screens; stacked on narrow ones (see .detail-intro in styles.css). -->
+    <div class="detail-intro">
+      <div>
+        <p class="meta">BCIT COMP 4737 · Nov 2026</p>
+        <h1>Drone3POV</h1>
+        <p class="lead">
+          A follow-me drone service. An API call starts a session, and a small DJI drone follows one consenting
+          person from behind and records them. A FastAPI cloud API handles accounts, sessions and safety limits,
+          a laptop runs person detection and the follow controller, and an Android app flies the drone through
+          DJI's SDK. The cloud never sits inside the control loop.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="https://github.com/JoNoToPo/Drone3POV">Code</a>
+          <a class="btn" href="https://drone3pov-production.up.railway.app/doc/">API docs</a>
+        </div>
+      </div>
+      <div class="detail-media">
+        <!-- Cut from the team's phone videos (Dec 1 2026), sound removed. Teammates appear in the last shot. -->
+        <video class="project-video" src="../assets/video/drone3pov.mp4" muted loop playsinline controls
+               preload="metadata" data-autoplay
+               aria-label="15-second clip: a laptop draws a detection box around a person, then a close-up of the feed shows the bearing and distance to them (about 2 metres) and the follow command, then the drone takes off indoors, drifts and lands"></video>
+      </div>
     </div>
     <div class="detail-body">
       <div>

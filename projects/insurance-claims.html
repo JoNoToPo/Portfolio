@@ -55,21 +55,26 @@
   <main id="main" class="container detail">
     <!-- From the team's final slides (Dec 1 2026) and Jonathan's write-up. The models are Allen's and Marvin's; Jonathan's part is
          evaluation and strategy. Repo is private, so no code link. Results are cross-validated, so keep saying so. -->
-    <p class="meta">BCIT COMP 4983 · Team of 3 · Fall 2026</p>
-    <h1>Insurance claim prediction</h1>
-    <p class="lead">
-      Predicting yearly car-insurance claim amounts from 18 unlabelled features and 70,000 training rows, where
-      95% of customers claim nothing. Our final model's mean absolute error was 98.52 in cross-validation.
-    </p>
-    <div class="detail-media">
-      <!-- Jonathan's animated charts (Dec 4 2026), one video per theme; styles.css hides the other. Scenes about the
-           class competition are cut out. -->
-      <video class="project-video only-dark" src="../assets/video/insurance-claims-dark.mp4" poster="../assets/img/insurance-claims-dark.jpg"
-             muted loop playsinline controls preload="none" data-autoplay
-             aria-label="Silent animated charts: 95% of customers claim nothing, how the model turns claim probabilities into predictions, which ideas helped most, and the cross-validated error falling from 103.05 to 98.52"></video>
-      <video class="project-video only-light" src="../assets/video/insurance-claims-light.mp4" poster="../assets/img/insurance-claims-light.jpg"
-             muted loop playsinline controls preload="none" data-autoplay
-             aria-label="Silent animated charts: 95% of customers claim nothing, how the model turns claim probabilities into predictions, which ideas helped most, and the cross-validated error falling from 103.05 to 98.52"></video>
+    <!-- Intro text beside the video on wide screens; stacked on narrow ones (see .detail-intro in styles.css). -->
+    <div class="detail-intro">
+      <div>
+        <p class="meta">BCIT COMP 4983 · Team of 3 · Fall 2026</p>
+        <h1>Insurance claim prediction</h1>
+        <p class="lead">
+          Predicting yearly car-insurance claim amounts from 18 unlabelled features and 70,000 training rows, where
+          95% of customers claim nothing. Our final model's mean absolute error was 98.52 in cross-validation.
+        </p>
+      </div>
+      <div class="detail-media">
+        <!-- Jonathan's animated charts (Dec 4 2026), one video per theme; styles.css hides the other. Scenes about the
+             class competition are cut out. -->
+        <video class="project-video only-dark" src="../assets/video/insurance-claims-dark.mp4" poster="../assets/img/insurance-claims-dark.jpg"
+               muted loop playsinline controls preload="none" data-autoplay
+               aria-label="Silent animated charts: 95% of customers claim nothing, how the model turns claim probabilities into predictions, which ideas helped most, and the cross-validated error falling from 103.05 to 98.52"></video>
+        <video class="project-video only-light" src="../assets/video/insurance-claims-light.mp4" poster="../assets/img/insurance-claims-light.jpg"
+               muted loop playsinline controls preload="none" data-autoplay
+               aria-label="Silent animated charts: 95% of customers claim nothing, how the model turns claim probabilities into predictions, which ideas helped most, and the cross-validated error falling from 103.05 to 98.52"></video>
+      </div>
     </div>
     <div class="detail-body">
       <div>

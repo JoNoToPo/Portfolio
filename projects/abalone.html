@@ -56,29 +56,34 @@
     <!-- Abalone AI (checked against both repos Nov 27 2026). The term-project repo is private, so the only link
          is the public post-mortem. The C++ rewrite was written entirely by Claude Code: keep that credit.
          The class tournament result is deliberately left out. -->
-    <p class="meta">BCIT COMP 3981 · Team of 3 · Mar – Apr 2026</p>
-    <h1>Abalone AI</h1>
-    <p class="lead">
-      An AI that plays the marble-pushing board game Abalone against other teams' AIs, with a time limit on
-      every move. It searches ahead with alpha-beta minimax and iterative deepening, remembers positions
-      it has already scored in a transposition table, and judges boards with heuristics tuned for each
-      starting layout. Their weights were learned by temporal-difference learning from self-play.
-    </p>
-    <div class="button-row">
-      <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
-      <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
-      <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
+    <!-- Intro text beside the video on wide screens; stacked on narrow ones (see .detail-intro in styles.css). -->
+    <div class="detail-intro">
+      <div>
+        <p class="meta">BCIT COMP 3981 · Team of 3 · Mar – Apr 2026</p>
+        <h1>Abalone AI</h1>
+        <p class="lead">
+          An AI that plays the marble-pushing board game Abalone against other teams' AIs, with a time limit on
+          every move. It searches ahead with alpha-beta minimax and iterative deepening, remembers positions
+          it has already scored in a transposition table, and judges boards with heuristics tuned for each
+          starting layout. Their weights were learned by temporal-difference learning from self-play.
+        </p>
+        <div class="button-row">
+          <!-- Root URL is the game once Pages serves the repo's /docs folder (Jonathan switching it, Nov 27 2026). -->
+          <a class="btn btn-primary" href="https://jonotopo.github.io/AbalonePostMortem/">Play against it</a>
+          <a class="btn" href="https://github.com/JoNoToPo/AbalonePostMortem">Post-mortem code</a>
+        </div>
+      </div>
+      <figure class="detail-media">
+        <!-- Recorded from the browser version Dec 4 2026: every position of one exhibition match (Belgian Daisy, 0.5 s a
+             move, 80-move limit), replayed at 4 moves a second with the settings hidden. -->
+        <video class="project-video" src="../assets/video/abalone.mp4" muted loop playsinline controls
+               preload="metadata" data-autoplay
+               aria-label="23-second replay of an 80-move Abalone game between two AIs: black pushes 5 white marbles off the board and loses 3"></video>
+        <figcaption class="note">
+          A whole game between two AIs: the neural network (black) beats my heuristic (white), 5 marbles to 3.
+        </figcaption>
+      </figure>
     </div>
-    <figure class="detail-media">
-      <!-- Recorded from the browser version Dec 4 2026: every position of one exhibition match (Belgian Daisy, 0.5 s a
-           move, 80-move limit), replayed at 4 moves a second with the settings hidden. -->
-      <video class="project-video" src="../assets/video/abalone.mp4" muted loop playsinline controls
-             preload="metadata" data-autoplay
-             aria-label="23-second replay of an 80-move Abalone game between two AIs: black pushes 5 white marbles off the board and loses 3"></video>
-      <figcaption class="note">
-        A whole game between two AIs: the neural network (black) beats my heuristic (white), 5 marbles to 3.
-      </figcaption>
-    </figure>
     <div class="detail-body">
       <div>
         <p>

@@ -55,27 +55,32 @@
   <main id="main" class="container detail">
     <!-- Finished Dec 3 2026. The models and agent are team work; "My part" follows the team's contributions slide
          and Jonathan's own commits. The repo is private, so no Code link until the team makes it public. -->
-    <p class="meta">BCIT COMP 4989 · Team of 4 · Fall 2026</p>
-    <h1>PantryPilot</h1>
-    <p class="lead">
-      Our capstone AI project: an installable phone app that turns a photo of a grocery receipt into a pantry
-      with estimated best-before dates, then plans meals that use food before it spoils.
-    </p>
-    <div class="button-row">
-      <a class="btn btn-primary" href="https://web-production-af0b8164.up.railway.app/">Try it live</a>
-    </div>
-    <!-- Live on Railway (link from Jonathan, Nov 27 2026). Links to the landing page, not /app, which needs a login. -->
-    <!-- From Jonathan, Dec 4 2026. The live site was checked that day: it serves the detector model. -->
-    <p class="note">
-      Create an account to try it. Everything is live except the receipt reader, which we run locally; you can
-      see it working in the video.
-    </p>
-    <div class="detail-media">
-      <!-- The team's 3-minute narrated demo (from Jonathan, Dec 1 2026), re-encoded to 720p. It has speech and
-           burnt-in captions, so unlike the other clips it doesn't autoplay and keeps its sound. -->
-      <video class="project-video" src="../assets/video/pantrypilot-demo.mp4" poster="../assets/img/pantrypilot-poster.jpg"
-             controls playsinline preload="none"
-             aria-label="3-minute narrated PantryPilot demo with captions: scanning a receipt, scanning loose produce, the pantry sorted by expiry, and the meal planner, with the team's test results"></video>
+    <!-- Intro text beside the video on wide screens; stacked on narrow ones (see .detail-intro in styles.css). -->
+    <div class="detail-intro">
+      <div>
+        <p class="meta">BCIT COMP 4989 · Team of 4 · Fall 2026</p>
+        <h1>PantryPilot</h1>
+        <p class="lead">
+          Our capstone AI project: an installable phone app that turns a photo of a grocery receipt into a pantry
+          with estimated best-before dates, then plans meals that use food before it spoils.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="https://web-production-af0b8164.up.railway.app/">Try it live</a>
+        </div>
+        <!-- Live on Railway (link from Jonathan, Nov 27 2026). Links to the landing page, not /app, which needs a login. -->
+        <!-- From Jonathan, Dec 4 2026. The live site was checked that day: it serves the detector model. -->
+        <p class="note">
+          Create an account to try it. Everything is live except the receipt reader, which we run locally; you can
+          see it working in the video.
+        </p>
+      </div>
+      <div class="detail-media">
+        <!-- The team's 3-minute narrated demo (from Jonathan, Dec 1 2026), re-encoded to 720p. It has speech and
+             burnt-in captions, so unlike the other clips it doesn't autoplay and keeps its sound. -->
+        <video class="project-video" src="../assets/video/pantrypilot-demo.mp4" poster="../assets/img/pantrypilot-poster.jpg"
+               controls playsinline preload="none"
+               aria-label="3-minute narrated PantryPilot demo with captions: scanning a receipt, scanning loose produce, the pantry sorted by expiry, and the meal planner, with the team's test results"></video>
+      </div>
     </div>
     <div class="detail-body">
       <div>
