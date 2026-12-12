@@ -1,0 +1,17 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"   # Mondays 15:00 UTC (7 or 8 AM Pacific)
+  workflow_dispatch:        # run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/check-links.sh
